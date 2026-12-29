@@ -13,6 +13,7 @@ In WSL, check that `which node` points inside Linux (not `/mnt/c/...`) before `n
 ## How the site is arranged
 The photographs run from daylight to dark. `src/data/catalogue.json` holds everything you would edit by hand:
 
+- `horizon`: the opening screen. Each photograph's `y` is where its horizon sits (share of its height) and `blend` is how far it dissolves into the one before it.
 - `sections`: the order of the page. Each entry in `rows` is a list of photographs that share a row, or a `solo` photograph with its words beside it.
 - `photos`: the line shown under each photograph, and its alt text.
 
@@ -22,7 +23,7 @@ The build stops with a message if a photograph is missing its line, its web vers
 1. Put the original anywhere in `originals/` (git-ignored, never edited).
 2. `npm run images` makes the WebP versions in `public/photos/` and adds them to the manifest.
 3. Add its id to a row in `catalogue.json`, and its line and alt text under `photos`.
-4. `npm run derive` rebuilds the opening strip, the header bar and the moon crops.
+4. `npm run derive` rebuilds the opening horizon, the header bar and the moon crops.
 
 A new moon also needs its centre and diameter in `scripts/derive.mjs`.
 

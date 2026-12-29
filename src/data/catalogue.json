@@ -1,4 +1,57 @@
 {
+ "horizon": [
+  {
+   "id": "img-1630",
+   "y": 0.635,
+   "blend": 0.24
+  },
+  {
+   "id": "img-3974",
+   "y": 0.632,
+   "blend": 0.22
+  },
+  {
+   "id": "img-8093",
+   "y": 0.602,
+   "blend": 0.1
+  },
+  {
+   "id": "img-2723",
+   "y": 0.588,
+   "blend": 0.24
+  },
+  {
+   "id": "img-2889",
+   "y": 0.568,
+   "blend": 0.2
+  },
+  {
+   "id": "sunset-shoreline-silhouettes",
+   "y": 0.722,
+   "blend": 0.08,
+   "foot": 0.3
+  },
+  {
+   "id": "plane-wing",
+   "y": 0.672,
+   "blend": 0.2
+  },
+  {
+   "id": "img-3880",
+   "y": 0.79,
+   "blend": 0.2
+  },
+  {
+   "id": "img-9413",
+   "y": 0.712,
+   "blend": 0.2
+  },
+  {
+   "id": "img-3082",
+   "y": 0.7,
+   "blend": 0.26
+  }
+ ],
  "sections": [
   {
    "id": "daylight",
@@ -22,16 +75,15 @@
     },
     [
      "exex-390",
+     "dsc-4825"
+    ],
+    [
      "img-1124"
     ],
     [
      "img-4527",
      "file-000000003e688211b1d3e5cf64c42067",
      "img-0559"
-    ],
-    [
-     "dsc-4825",
-     "exex-193"
     ]
    ]
   },
@@ -167,20 +219,15 @@
      "exex-441"
     ],
     [
-     "eex-9286",
+     "exex-189",
      "dsc-3218"
-    ],
-    [
-     "exex-146",
-     "exex-217",
-     "exex-189"
     ]
    ]
   },
   {
    "id": "dark",
    "title": "Dark",
-   "intro": "Stars, street lamps, and one stripe of light on a staircase.",
+   "intro": "Stars, a lighthouse, and one stripe of light on a staircase.",
    "rows": [
     {
      "solo": "img-9413",
@@ -198,13 +245,7 @@
      "img-3082"
     ],
     [
-     "exex-10",
-     "img-3091"
-    ],
-    [
-     "exex-9",
-     "img-9403",
-     "img-6839"
+     "exex-10"
     ]
    ]
   },
@@ -274,10 +315,6 @@
   "dsc-4825": {
    "line": "White flowers, still wet.",
    "alt": "White five-petalled flowers and wet green leaves."
-  },
-  "exex-193": {
-   "line": "Red dust, white lines, three people sitting it out.",
-   "alt": "Three young men sitting on dusty ground with a basketball hoop behind them."
   },
   "sunset-shoreline-silhouettes": {
    "line": "Nobody here is watching the sunset.",
@@ -491,21 +528,9 @@
    "line": "Badminton, from the other side of the net.",
    "alt": "A badminton player in a pink shirt stretching for a shot while onlookers watch."
   },
-  "eex-9286": {
-   "line": "The stage, inside a phone, inside this.",
-   "alt": "A phone filming a stage performance, held in two hands."
-  },
   "dsc-3218": {
-   "line": "A phone in a dark hall.",
-   "alt": "A phone held up in a dark hall, its screen glowing between fingers."
-  },
-  "exex-146": {
-   "line": "Table tennis in a classroom.",
-   "alt": "A man with a table-tennis bat, gesturing in a classroom."
-  },
-  "exex-217": {
-   "line": "Passing the notebook round.",
-   "alt": "Hands passing a notebook with a printed cover."
+   "line": "A dance on stage, seen through somebody else’s lens.",
+   "alt": "A dancer on a lit stage, seen small on the screen of a camera held up in a dark hall."
   },
   "exex-189": {
    "line": "A microphone with nobody on it.",
@@ -538,22 +563,6 @@
   "exex-10": {
    "line": "Someone is pointing a laser at the moon, in case anyone had missed it.",
    "alt": "Silhouetted people seated on tiered steps outdoors, a green laser crossing the sky."
-  },
-  "img-3091": {
-   "line": "A lamp doing its best to outshine the moon. Mussoorie.",
-   "alt": "A lit street lamp against a black sky, hillside buildings and shop signs below."
-  },
-  "exex-9": {
-   "line": "The longer you look, the more there are.",
-   "alt": "A faint scatter of stars on a near-black sky."
-  },
-  "img-9403": {
-   "line": "One palm, lit from below, and what’s behind it.",
-   "alt": "Stars above a palm tree lit from below."
-  },
-  "img-6839": {
-   "line": "Belagavi station, everyone present.",
-   "alt": "Seven friends posing on a road in front of a lit railway station at night, light trails at their feet."
   },
   "img-2482": {
    "line": "The small light beside it is Venus.",

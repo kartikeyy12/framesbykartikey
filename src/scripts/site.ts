@@ -1,4 +1,4 @@
-import "./strip";
+import "./horizon";
 import "./viewer";
 
 /* The page takes the tone of whichever section is crossing the middle of the screen,
@@ -6,6 +6,7 @@ import "./viewer";
 const root = document.documentElement;
 const links = [...document.querySelectorAll<HTMLAnchorElement>(".scrub a")];
 const scrub = document.querySelector<HTMLElement>(".scrub")!;
+const opening = document.querySelector<HTMLElement>(".open");
 const theme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
 
 const tone = new IntersectionObserver(
@@ -13,6 +14,7 @@ const tone = new IntersectionObserver(
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       const el = e.target as HTMLElement;
+      opening?.toggleAttribute("data-current", el === opening);
       root.dataset.tone = el.dataset.tone!;
       for (const a of links) a.toggleAttribute("aria-current", a.dataset.for === el.id);
       theme?.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim());
@@ -23,7 +25,6 @@ const tone = new IntersectionObserver(
 document.querySelectorAll("section[data-tone], footer[data-tone]").forEach((el) => tone.observe(el));
 
 /* The header strip stays out of the way until the opening screen has scrolled past. */
-const opening = document.querySelector(".open");
 if (opening) new IntersectionObserver(([e]) => scrub.toggleAttribute("data-on", !e.isIntersecting), { rootMargin: "-80px 0px 0px 0px" }).observe(opening);
 
 /* A small marker on the header strip follows the photograph nearest the middle of the screen. */

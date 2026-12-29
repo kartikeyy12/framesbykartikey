@@ -1,14 +1,25 @@
 ---
 import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
+import horizon from "../data/horizon.generated.json";
 import { atLeast, largest, photos, sections, srcset, url, type Photo } from "../data/photos";
 
 const EMAIL = "kartikey120207@gmail.com";
-const START = "sunset-shoreline-silhouettes"; // the photograph that stands open on the first screen
-const start = Math.max(0, photos.findIndex((p) => p.id === START));
+const RECALL = "sunset-shoreline-silhouettes"; // the photograph described in words under About
+const INSTAGRAM = "https://www.instagram.com/framesbykartikey/";
 
-// What the opening strip needs to know about each photograph.
-const strip = photos.map((p) => ({ id: p.id, ar: +p.ar.toFixed(4), line: p.line, alt: p.alt, src: url(atLeast(p, 900)), hi: url(atLeast(p, 1700)) }));
+// The opening screen. The strip itself is built by scripts/derive.mjs from catalogue.json's "horizon" list.
+const START = "sunset-shoreline-silhouettes"; // the photograph in the middle when the page opens
+const start = Math.max(0, horizon.photos.findIndex((p) => p.id === START));
+const opening = {
+  ...horizon,
+  photos: horizon.photos.map((h) => {
+    const p = photos.find((q) => q.id === h.id)!;
+    return { ...h, line: p.line, href: url(largest(p)), tone: p.section };
+  }),
+};
+const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const many = words[opening.photos.length] ?? String(opening.photos.length);
 
 // Photographs in a row share one height, so each takes a share of the width equal to its shape.
 const sum = (ps: Photo[]) => ps.reduce((t, p) => t + p.ar, 0);
@@ -36,18 +47,21 @@ const sizes = (p: Photo, row: Photo[], solo: boolean) => {
   </header>
 
   <main id="top">
-    <section class="open" data-tone="daylight" aria-label="All photographs, daylight to dark">
-      <canvas
-        id="strip" tabindex="0" role="slider"
-        aria-label="Photographs, daylight to dark. Arrow keys move, Enter opens."
-        aria-valuemin="1" aria-valuemax={photos.length} aria-valuenow={start + 1} aria-valuetext={photos[start].alt}
-        data-start={start}
-      ></canvas>
-      <noscript><img class="still" src="/strip.webp" alt="Thin slices of every photograph side by side, bright to dark." /></noscript>
+    <section class="open" data-tone={opening.photos[start].tone} aria-label={`One horizon, made from ${many} photographs`}>
+      <div id="horizon" data-start={start} aria-hidden="true">
+        {opening.tiles.map((t, i) => (
+          <img
+            alt="" draggable="false" decoding="async"
+            data-src={`/horizon/${i}.webp`} data-srcset={`/horizon/${i}-s.webp ${Math.round(t.w * 800)}w, /horizon/${i}.webp ${Math.round(t.w * 1400)}w`}
+            sizes={`${Math.round(t.w * 80)}vh`} width={Math.round(t.w * 1400)} height="1400"
+          />
+        ))}
+      </div>
       <div class="open-bar">
         <h1>Kartikey Tiwari</h1>
-        <p id="strip-line">{photos[start].line}</p>
-        <p class="hint"><span class="hint-m">{photos.length} photographs, daylight to dark. Move across them.</span><span class="hint-t">{photos.length} photographs, daylight to dark. Slide a finger across.</span></p>
+        <p><a id="now" href={opening.photos[start].href} data-id={opening.photos[start].id} aria-haspopup="dialog">{opening.photos[start].line}</a></p>
+        <p class="hint">One horizon, made from {many} photographs. <button type="button" id="drift" hidden>Pause</button></p>
+        <a class="all" href={`#${sections[0].id}`}>See all {photos.length}</a>
       </div>
     </section>
 
@@ -105,7 +119,7 @@ const sizes = (p: Photo, row: Photo[], solo: boolean) => {
           It’s one of the photographs above, so you can probably picture it.
         </p>
         <p>I can’t. I have aphantasia, which means I can’t call up images in my mind on purpose. A photograph is how I get a moment back.</p>
-        <button type="button" id="recall" data-open={START}>Show the photograph</button>
+        <button type="button" id="recall" data-open={RECALL}>Show the photograph</button>
       </div>
       <div class="bio">
         <p>
@@ -116,6 +130,10 @@ const sizes = (p: Photo, row: Photo[], solo: boolean) => {
         <p>
           I look for what people walk past: an expression, a pair of hands at work, light on a wall that will be gone in a
           few minutes. Some of it is events, some is the sky, some is an ordinary day. I don’t rank them while I’m shooting.
+        </p>
+        <p class="insta">
+          I also post on Instagram, where the captions run longer:{" "}
+          <a href={INSTAGRAM} rel="me noopener">@framesbykartikey</a>
         </p>
       </div>
     </section>
@@ -140,7 +158,7 @@ const sizes = (p: Photo, row: Photo[], solo: boolean) => {
     </div>
   </dialog>
 
-  <script type="application/json" id="strip-data" set:html={JSON.stringify(strip)} />
+  <script type="application/json" id="horizon-data" set:html={JSON.stringify(opening)} />
   <script>
     import "../scripts/site";
   </script>

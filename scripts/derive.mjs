@@ -1,33 +1,114 @@
-// Builds the two composite assets from public/photos, in catalogue order:
-//   public/strip.webp      one thin centre slice per photograph (opening screen and header)
-//   public/bar.png         the same photographs as one colour each (header)
+// Builds the composite images from public/photos. Run after changing src/data/catalogue.json: npm run derive
+//   public/horizon/        the opening screen: the photographs in catalogue.json's "horizon" list, scaled so their
+//                          horizons share one line, dissolved into each other and cut into tiles that loop
+//   public/bar.png         every photograph as one colour (header)
 //   public/moons/<id>.webp each moon cropped so every disc has the same diameter
-// Run after changing src/data/catalogue.json: npm run derive
-import { readFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const json = async (f) => JSON.parse(await readFile(path.join(ROOT, "src/data", f), "utf8"));
-const { sections } = await json("catalogue.json");
+const { sections, horizon } = await json("catalogue.json");
 const byId = new Map((await json("photos.generated.json")).map((p) => [p.id, p]));
 const order = sections.flatMap((s) => (s.rows ?? [s.moons]).flatMap((r) => (Array.isArray(r) ? r : [r.solo])));
 const file = (v) => path.join(ROOT, "public/photos", v.file);
+const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 
-const SLICE = 24, H = 900; // keep SLICE in step with src/scripts/strip.ts
-const slices = await Promise.all(order.map(async (id, i) => {
-  const vs = byId.get(id).variants;
-  const v = vs.find((x) => x.h >= H) ?? vs.at(-1);
-  const w = Math.max(SLICE, Math.round((v.w / v.h) * H));
-  const input = await sharp(file(v)).resize(w, H, { fit: "fill" }).extract({ left: (w - SLICE) >> 1, top: 0, width: SLICE, height: H }).png().toBuffer();
-  const [r, g, b] = await sharp(file(v)).resize(1, 1, { fit: "fill" }).modulate({ saturation: 1.35, brightness: 1.12 }).removeAlpha().raw().toBuffer();
-  return { input, left: i * SLICE, top: 0, rgb: [r, g, b] };
-}));
-await sharp(Buffer.from(slices.flatMap((s) => s.rgb)), { raw: { width: slices.length, height: 1, channels: 3 } })
-  .png().toFile(path.join(ROOT, "public/bar.png"));
-await sharp({ create: { width: order.length * SLICE, height: H, channels: 3, background: "#000" } })
-  .composite(slices.map(({ input, left, top }) => ({ input, left, top }))).webp({ quality: 72, effort: 6 }).toFile(path.join(ROOT, "public/strip.webp"));
+/* ── One horizon ─────────────────────────────────────────────────────────────
+   y      where the horizon sits in the photograph, as a share of its height
+   blend  how far the photograph dissolves into the one on its left, at and below the horizon,
+          as a share of the strip's height. Skies always dissolve over a longer distance.
+   foot   optional: a wider blend at the bottom edge, for a subject that stands close to the left side */
+const H = 1400, LINE = 0.68, SKY = 0.62, TILES = 9, SPARE = 4;
+const parts = [];
+for (const { id, y, blend, foot = blend } of horizon) {
+  const v = byId.get(id).variants.at(-1);
+  const scale = Math.max(LINE / y, (1 - LINE) / (1 - y)); // smallest size that still fills the strip
+  const w = Math.round((v.w / v.h) * scale * H);
+  const top = Math.max(0, Math.min(v.h - Math.round(v.h / scale), Math.round((y - LINE / scale) * v.h)));
+  const data = await sharp(file(v)).removeAlpha().extract({ left: 0, top, width: v.w, height: Math.round(v.h / scale) })
+    .resize(w, H, { fit: "fill", kernel: "lanczos3" }).raw().toBuffer();
+  parts.push({ id, w, data, blend: Math.round(blend * H), foot: Math.round(foot * H) });
+}
+let x = 0;
+parts.forEach((p, i) => { if (i) x += parts[i - 1].w - p.blend; p.x = x; });
+const W = x + parts.at(-1).w - parts[0].blend; // the first photograph also dissolves out of the last one
 
+const out = new Uint8ClampedArray(W * H * 3);
+const reach = (y, { blend, foot }) => blend + (SKY * H - blend) * (1 - smooth(y / (LINE * H * 0.92))) + (foot - blend) * smooth((y / H - LINE - 0.06) / (0.94 - LINE));
+let seed = 7;
+const noise = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 1.6; // keeps long gradients from banding
+const n = parts.length;
+parts.forEach((p, i) => {
+  const prev = parts[(i + n - 1) % n];
+  // colour of the previous photograph at its right edge, averaged, for skies that outlast it
+  const edge = new Float64Array(H * 3);
+  for (let y = 0; y < H; y++) for (let c = 0; c < 3; c++) {
+    let s = 0, k = 0;
+    for (let yy = Math.max(0, y - 14); yy <= Math.min(H - 1, y + 14); yy += 2) for (let xx = prev.w - 24; xx < prev.w; xx += 4) { s += prev.data[(yy * prev.w + xx) * 3 + c]; k++; }
+    edge[y * 3 + c] = s / k;
+  }
+  const next = parts[(i + 1) % n];
+  const end = p.w - next.blend; // the next photograph takes over from here and reads this one underneath
+  for (let y = 0; y < H; y++) {
+    const r = reach(y, p);
+    for (let px = 0; px < end; px++) {
+      const a = smooth(px / r);
+      const to = ((((p.x + px) % W) + W) % W + y * W) * 3;
+      const from = (y * p.w + px) * 3;
+      for (let c = 0; c < 3; c++) {
+        let v = p.data[from + c];
+        if (a < 1) {
+          const ux = prev.w - p.blend + px; // same place in the previous photograph
+          const m = smooth((ux - (prev.w - p.blend)) / Math.max(1, p.blend * 0.9)); // ease from its real pixels to its edge colour
+          const u = ux < prev.w ? prev.data[(y * prev.w + ux) * 3 + c] * (1 - m) + edge[y * 3 + c] * m : edge[y * 3 + c];
+          v = u * (1 - a) + v * a;
+        }
+        out[to + c] = v + noise();
+      }
+    }
+  }
+});
+
+const dir = path.join(ROOT, "public/horizon");
+await rm(dir, { recursive: true, force: true });
+await mkdir(dir, { recursive: true });
+const tile = Math.ceil(W / TILES);
+const loop = Buffer.alloc((W + SPARE) * H * 3); // each tile runs a few pixels into the next so no gap can show
+for (let y = 0; y < H; y++) {
+  loop.set(out.subarray(y * W * 3, (y + 1) * W * 3), y * (W + SPARE) * 3);
+  loop.set(out.subarray(y * W * 3, (y * W + SPARE) * 3), (y * (W + SPARE) + W) * 3);
+}
+const whole = sharp(loop, { raw: { width: W + SPARE, height: H, channels: 3 }, limitInputPixels: false });
+const tiles = [];
+for (let t = 0; t < TILES; t++) {
+  const left = t * tile;
+  const width = Math.min(tile + SPARE, W + SPARE - left);
+  const cut = await whole.clone().extract({ left, top: 0, width, height: H }).png({ compressionLevel: 1 }).toBuffer();
+  await sharp(cut).webp({ quality: 80, effort: 5, smartSubsample: true }).toFile(path.join(dir, `${t}.webp`));
+  await sharp(cut).resize({ height: 800 }).webp({ quality: 78, effort: 5, smartSubsample: true }).toFile(path.join(dir, `${t}-s.webp`));
+  tiles.push({ x: +(left / H).toFixed(5), w: +(width / H).toFixed(5) });
+}
+// everything in units of the strip's height; "from" is where each photograph has taken over from the last
+await writeFile(path.join(ROOT, "src/data/horizon.generated.json"), JSON.stringify({
+  width: +(W / H).toFixed(5), tiles,
+  photos: parts.map((p, i) => {
+    const start = p.x + p.blend / 2, end = p.x + p.w - parts[(i + 1) % n].blend / 2;
+    return { id: p.id, from: +(start / H).toFixed(5), mid: +((start + end) / 2 / H).toFixed(5) };
+  }),
+}, null, 1) + "\n");
+console.log(`horizon: ${n} photographs, ${W}x${H}`);
+
+/* ── Header bar ─────────────────────────────────────────────────────────────── */
+const colours = [];
+for (const id of order) {
+  const px = await sharp(file(byId.get(id).variants[0])).resize(1, 1, { fit: "fill" }).modulate({ saturation: 1.35, brightness: 1.12 }).removeAlpha().raw().toBuffer();
+  colours.push(...px);
+}
+await sharp(Buffer.from(colours), { raw: { width: order.length, height: 1, channels: 3 } }).png().toFile(path.join(ROOT, "public/bar.png"));
+
+/* ── Moons ──────────────────────────────────────────────────────────────────── */
 // Centre and diameter of each moon, measured on the photograph's largest web version.
 const MOON = {
   "img-2482": [704, 402, 252], "img-2643": [528, 861, 560], "dsc-7222": [1004, 616, 560], "exex-1": [1207, 1093, 640],
@@ -50,4 +131,4 @@ for (const id of sections.find((s) => s.moons)?.moons ?? []) {
   crop = id === "img-2482" ? crop.linear(1.12, -22) : crop.composite([{ input: veil }]); // Venus sits near the edge, so that sky is darkened instead
   await crop.webp({ quality: 84, effort: 6 }).toFile(path.join(ROOT, `public/moons/${id}.webp`));
 }
-console.log(`strip: ${order.length} slices`);
+

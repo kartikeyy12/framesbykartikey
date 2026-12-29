@@ -105,41 +105,6 @@
   ]
  },
  {
-  "id": "exex-9",
-  "source": "Astrophotography/EXEX-9.jpg",
-  "folder": "Astrophotography",
-  "w": 8192,
-  "h": 5464,
-  "lqip": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAAAwAwCdASoYABAAPu1mqk4tJaOiMAgBoB2JaQAAetCY8z4AAP7wt3UKFGRCjbq7clAAAA==",
-  "color": "#0d0c0d",
-  "variants": [
-   {
-    "file": "exex-9-480.webp",
-    "w": 480,
-    "h": 320,
-    "bytes": 2762
-   },
-   {
-    "file": "exex-9-1000.webp",
-    "w": 1000,
-    "h": 667,
-    "bytes": 12994
-   },
-   {
-    "file": "exex-9-1800.webp",
-    "w": 1800,
-    "h": 1201,
-    "bytes": 56024
-   },
-   {
-    "file": "exex-9-2800.webp",
-    "w": 2800,
-    "h": 1868,
-    "bytes": 188518
-   }
-  ]
- },
- {
   "id": "img-2051",
   "source": "Astrophotography/IMG_2051.JPG.jpeg",
   "folder": "Astrophotography",
@@ -293,41 +258,6 @@
     "w": 2100,
     "h": 2800,
     "bytes": 180092
-   }
-  ]
- },
- {
-  "id": "img-9403",
-  "source": "Astrophotography/IMG_9403.jpg",
-  "folder": "Astrophotography",
-  "w": 3024,
-  "h": 4032,
-  "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoSABgAPu1iqU2ppaOiMAgBMB2JZQAAg+9yNPQ/phl9KCAA/vEPbkyMrbowT01U3uDGWQoYYQ39KOkALFXhla7M6NWKV004Q5XKKDTF+X7BtopPoHAAAA==",
-  "color": "#040401",
-  "variants": [
-   {
-    "file": "img-9403-480.webp",
-    "w": 360,
-    "h": 480,
-    "bytes": 6844
-   },
-   {
-    "file": "img-9403-1000.webp",
-    "w": 750,
-    "h": 1000,
-    "bytes": 21102
-   },
-   {
-    "file": "img-9403-1800.webp",
-    "w": 1350,
-    "h": 1800,
-    "bytes": 48828
-   },
-   {
-    "file": "img-9403-2800.webp",
-    "w": 2100,
-    "h": 2800,
-    "bytes": 94676
    }
   ]
  },
@@ -857,41 +787,6 @@
   ]
  },
  {
-  "id": "eex-9286",
-  "source": "College Events/EEX_9286.JPG",
-  "folder": "College Events",
-  "w": 6016,
-  "h": 4016,
-  "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdABjU0YJ9+MqjCbQAAP7xbXm3MbtRoGWL6lGLXY+9MpTkI7GVYNA/65MlE+z6XDnmAoNrR8s2YoR+Lj7z8J4k7gxjbQGd85E6kYUa45QO26e9pEFdaZMb2/rDSLxBO8xFd5vO09JTjg2/nM5WOIdQAA==",
-  "color": "#6b4847",
-  "variants": [
-   {
-    "file": "eex-9286-480.webp",
-    "w": 480,
-    "h": 320,
-    "bytes": 9094
-   },
-   {
-    "file": "eex-9286-1000.webp",
-    "w": 1000,
-    "h": 668,
-    "bytes": 22348
-   },
-   {
-    "file": "eex-9286-1800.webp",
-    "w": 1800,
-    "h": 1202,
-    "bytes": 47468
-   },
-   {
-    "file": "eex-9286-2800.webp",
-    "w": 2800,
-    "h": 1869,
-    "bytes": 87902
-   }
-  ]
- },
- {
   "id": "eex-9348",
   "source": "College Events/EEX_9348.JPG",
   "folder": "College Events",
@@ -1172,41 +1067,6 @@
   ]
  },
  {
-  "id": "exex-146",
-  "source": "College Events/EXEX-146.jpg",
-  "folder": "College Events",
-  "w": 8256,
-  "h": 5504,
-  "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JQBWABDfcOFXm400HN2nD42cAAP2dNfRzbMrh3VvQVV6BVj3zbeIe8PTpgHF/zXSgNb+TBhcaCIOedF5i7vrQAHi1TdNKCo+rj7opXue99H8ppPgxMa+W9GvrJuOOKrD/wM/LynEj6u6orkOZqKFLHe2mHZV2UsjFnJuvWrXL3J/gAAA=",
-  "color": "#564d49",
-  "variants": [
-   {
-    "file": "exex-146-480.webp",
-    "w": 480,
-    "h": 320,
-    "bytes": 14414
-   },
-   {
-    "file": "exex-146-1000.webp",
-    "w": 1000,
-    "h": 667,
-    "bytes": 36088
-   },
-   {
-    "file": "exex-146-1800.webp",
-    "w": 1800,
-    "h": 1200,
-    "bytes": 75046
-   },
-   {
-    "file": "exex-146-2800.webp",
-    "w": 2800,
-    "h": 1867,
-    "bytes": 134942
-   }
-  ]
- },
- {
   "id": "exex-184",
   "source": "College Events/EXEX-184.jpg",
   "folder": "College Events",
@@ -1277,41 +1137,6 @@
   ]
  },
  {
-  "id": "exex-193",
-  "source": "College Events/EXEX-193.jpg",
-  "folder": "College Events",
-  "w": 8256,
-  "h": 5504,
-  "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoADXyRv/915it9dDMAA/q3VjoKuEQImMhYM01OHvrEfMZeLIBzhynp+23C2CS0A77ZTp4WPOEI/dlRPQDaNQyJf9hs2XXdfcJxzoxoQEeaPY++2zxzk5pbBs6vaTuGEPgPa/fCBFNBPgSl16s58AAAA",
-  "color": "#b37d5c",
-  "variants": [
-   {
-    "file": "exex-193-480.webp",
-    "w": 480,
-    "h": 320,
-    "bytes": 21000
-   },
-   {
-    "file": "exex-193-1000.webp",
-    "w": 1000,
-    "h": 667,
-    "bytes": 57722
-   },
-   {
-    "file": "exex-193-1800.webp",
-    "w": 1800,
-    "h": 1200,
-    "bytes": 128844
-   },
-   {
-    "file": "exex-193-2800.webp",
-    "w": 2800,
-    "h": 1867,
-    "bytes": 229850
-   }
-  ]
- },
- {
   "id": "exex-201",
   "source": "College Events/EXEX-201.jpg",
   "folder": "College Events",
@@ -1343,41 +1168,6 @@
     "w": 1300,
     "h": 2800,
     "bytes": 144100
-   }
-  ]
- },
- {
-  "id": "exex-217",
-  "source": "College Events/EXEX-217.jpg",
-  "folder": "College Events",
-  "w": 3936,
-  "h": 2624,
-  "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdIDZgsxNJ6DK2X0y+jMAA/gS9lRXhuiulRMX4v2TCBDUtxcEprvqhhBB7zjdkAlNasZ2JdY0S0voXaoEizKC74nNbiFCyx55rw/k78KigFqqmx82jaEJk91NWMUtiIVjfMUBQjXhrNhGV/PUKr5Z0uXZCmdUHj8/4Gb6ubMuD2effwkUhbxt+uKddREAAAA==",
-  "color": "#6a5e59",
-  "variants": [
-   {
-    "file": "exex-217-480.webp",
-    "w": 480,
-    "h": 320,
-    "bytes": 13848
-   },
-   {
-    "file": "exex-217-1000.webp",
-    "w": 1000,
-    "h": 667,
-    "bytes": 36078
-   },
-   {
-    "file": "exex-217-1800.webp",
-    "w": 1800,
-    "h": 1200,
-    "bytes": 80722
-   },
-   {
-    "file": "exex-217-2800.webp",
-    "w": 2800,
-    "h": 1867,
-    "bytes": 145472
    }
   ]
  },
@@ -2186,41 +1976,6 @@
   ]
  },
  {
-  "id": "img-6839",
-  "source": "iPhone (No Pro Mode)/IMG_6839.jpg",
-  "folder": "iPhone (No Pro Mode)",
-  "w": 3003,
-  "h": 3003,
-  "lqip": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAABQBQCdASoYABgAPu1sqk6ppqOiMBgIATAdiUAYVl5ApBkkpTcdTnNIarg7Mecg4tWUm6AA/vaGCgLXg5x7PQbpdMyj+S9X584tAej6WJWNADVlb2EyFLECFjOczyQmPta7rUYqT7pL0wYjUR9kvtiVPVOPgS8T8F58SziL1jkN18jfiN1wGFnxchcwbTo/tIg45ch9verJ1J1XQd3joTp2hVwD4osU3FRU+Jw+RVI+Wo5aa5wTMj2hboNWImZ0B81QtDmWiPalTJkxsF/kKmNkoQTF4uxSJFU9LregTr0//8gtAAA=",
-  "color": "#555146",
-  "variants": [
-   {
-    "file": "img-6839-480.webp",
-    "w": 480,
-    "h": 480,
-    "bytes": 40882
-   },
-   {
-    "file": "img-6839-1000.webp",
-    "w": 1000,
-    "h": 1000,
-    "bytes": 160758
-   },
-   {
-    "file": "img-6839-1800.webp",
-    "w": 1800,
-    "h": 1800,
-    "bytes": 441630
-   },
-   {
-    "file": "img-6839-2800.webp",
-    "w": 2800,
-    "h": 2800,
-    "bytes": 808986
-   }
-  ]
- },
- {
   "id": "img-9413",
   "source": "iPhone (No Pro Mode)/IMG_9413.JPG.jpeg",
   "folder": "iPhone (No Pro Mode)",
@@ -2561,41 +2316,6 @@
     "w": 2576,
     "h": 1932,
     "bytes": 365794
-   }
-  ]
- },
- {
-  "id": "img-3091",
-  "source": "2026-12/IMG_3091.jpg",
-  "folder": "2026-12",
-  "w": 1932,
-  "h": 2576,
-  "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoSABgAPu1gp06ppSMiMBgMATAdiWkAAI91mx9Okeos4KpugAD++EdenLrniNErLfAjiHiVEirNEb3oonKn0n4RpHd/pRbNAjhaQAAA",
-  "color": "#0b0b09",
-  "variants": [
-   {
-    "file": "img-3091-480.webp",
-    "w": 360,
-    "h": 480,
-    "bytes": 8920
-   },
-   {
-    "file": "img-3091-1000.webp",
-    "w": 750,
-    "h": 1000,
-    "bytes": 26536
-   },
-   {
-    "file": "img-3091-1800.webp",
-    "w": 1350,
-    "h": 1800,
-    "bytes": 58594
-   },
-   {
-    "file": "img-3091-2576.webp",
-    "w": 1932,
-    "h": 2576,
-    "bytes": 94820
    }
   ]
  },
