@@ -5,7 +5,9 @@ const img = dlg.querySelector<HTMLImageElement>("#v-img")!;
 const line = dlg.querySelector<HTMLElement>("#v-line")!;
 const count = dlg.querySelector<HTMLElement>("#v-count")!;
 const stage = dlg.querySelector<HTMLElement>(".v-stage")!;
-const list = [...document.querySelectorAll<HTMLAnchorElement>("a[data-photo]")];
+// each photograph once, even if it appears twice on the page
+const seen = new Set<string>();
+const list = [...document.querySelectorAll<HTMLAnchorElement>("a[data-photo]")].filter((a) => !seen.has(a.dataset.photo!) && seen.add(a.dataset.photo!));
 let idx = 0;
 let opener: HTMLElement | null = null;
 

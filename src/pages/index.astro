@@ -1,95 +1,113 @@
 ---
 import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
+import Frame from "../components/Frame.astro";
 import horizon from "../data/horizon.generated.json";
-import { atLeast, largest, photos, sections, srcset, url, type Photo } from "../data/photos";
+import { atLeast, largest, photos, sections, srcset, url, water, type Photo, type Row } from "../data/photos";
 
 const EMAIL = "kartikey120207@gmail.com";
-const RECALL = "sunset-shoreline-silhouettes"; // the photograph described in words under About
 const INSTAGRAM = "https://www.instagram.com/framesbykartikey/";
+const RECALL = "sunset-shoreline-silhouettes"; // the photograph described in words under About
 
-// The opening screen. The strip itself is built by scripts/derive.mjs from catalogue.json's "horizon" list.
-const START = "sunset-shoreline-silhouettes"; // the photograph in the middle when the page opens
-const start = Math.max(0, horizon.photos.findIndex((p) => p.id === START));
-const opening = {
+const best = sections[0];
+const rest = sections.slice(1);
+
+// The opening screen: photographs standing on water, in catalogue.json's "water" order.
+const floating = water.map((p) => ({ id: p.id, ar: +p.ar.toFixed(4), line: p.line, href: url(largest(p)), src: url(atLeast(p, 900)), color: p.color }));
+
+// The strip that joins the best work to everything else, built by scripts/derive.mjs from catalogue.json's "horizon" list.
+const strip = {
   ...horizon,
   photos: horizon.photos.map((h) => {
     const p = photos.find((q) => q.id === h.id)!;
-    return { ...h, line: p.line, href: url(largest(p)), tone: p.section };
+    return { ...h, line: p.line, href: url(largest(p)) };
   }),
 };
-const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-const many = words[opening.photos.length] ?? String(opening.photos.length);
+const DUSK = Math.max(0, strip.photos.findIndex((p) => p.id === "plane-wing")); // sunset in the middle, night coming in from the right
 
 // Photographs in a row share one height, so each takes a share of the width equal to its shape.
 const sum = (ps: Photo[]) => ps.reduce((t, p) => t + p.ar, 0);
-const sizes = (p: Photo, row: Photo[], solo: boolean) => {
-  const pair = row.length > 1 && p.ar < 1.1;
-  const wide = solo ? `min(52vw, ${Math.round(p.ar * 86)}vh)` : `min(${Math.round((p.ar / sum(row)) * 96)}vw, ${Math.round(p.ar * 86)}vh)`;
-  return `(max-width: 719px) ${pair ? 50 : 100}vw, ${wide}`;
-};
+const sizes = (p: Photo, row: Photo[], cap = 86) =>
+  `(max-width: 719px) ${row.length > 1 && p.ar < 1.1 ? 50 : 100}vw, min(${Math.round((p.ar / sum(row)) * 96)}vw, ${Math.round(p.ar * cap)}vh)`;
+const wide = (p: Photo, share: number) => `(max-width: 719px) 100vw, min(${share}vw, ${Math.round(p.ar * 94)}vh)`;
+const bestSizes = (row: Row, p: Photo) =>
+  row.as === "lead" ? wide(p, 72) : row.as === "spot" ? wide(p, 60) : row.as === "offset" ? wide(p, p.ar > 1 ? 60 : 30) : row.as === "drop" ? wide(p, 42) : sizes(p, row.photos, 94);
 ---
 <Base
   title="Kartikey Tiwari, photographs | framesbykartikey"
-  description="Photographs by Kartikey Tiwari, arranged from daylight to dark: open water, stage lights, night skies and the moon."
+  description="Photographs by Kartikey Tiwari: his best work, then everything else from daylight to dark. Open water, stage lights, night skies and the moon."
+  over
 >
-  <a class="skip" href="#daylight">Skip to the photographs</a>
+  <a class="skip" href="#best">Skip to the photographs</a>
   <header class="top">
     <a class="mark" href="#top" aria-label="FBK, frames by kartikey. Back to the top"><Logo /></a>
-    <nav class="scrub" aria-label="Sections, daylight to dark">
+    <nav class="scrub" aria-label="Sections">
       {sections.map((s) => <a href={`#${s.id}`} data-for={s.id} style={`--n:${s.photos.length}`}><span>{s.title}</span></a>)}
       <i aria-hidden="true"></i>
     </nav>
     <nav class="links" aria-label="Page">
+      <a href="#best" class="to-best">Best work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="open" data-tone={opening.photos[start].tone} aria-label={`One horizon, made from ${many} photographs`}>
-      <div id="horizon" data-start={start} aria-hidden="true">
-        {opening.tiles.map((t, i) => (
-          <img
-            alt="" draggable="false" decoding="async"
-            data-src={`/horizon/${i}.webp`} data-srcset={`/horizon/${i}-s.webp ${Math.round(t.w * 800)}w, /horizon/${i}.webp ${Math.round(t.w * 1400)}w`}
-            sizes={`${Math.round(t.w * 80)}vh`} width={Math.round(t.w * 1400)} height="1400"
-          />
-        ))}
-      </div>
-      <div class="open-bar">
-        <h1>Kartikey Tiwari</h1>
-        <p><a id="now" href={opening.photos[start].href} data-id={opening.photos[start].id} aria-haspopup="dialog">{opening.photos[start].line}</a></p>
-        <p class="hint">One horizon, made from {many} photographs. <button type="button" id="drift" hidden>Pause</button></p>
-        <a class="all" href={`#${sections[0].id}`}>See all {photos.length}</a>
+    <section class="open" data-tone="best" aria-label="Opening">
+      <div id="water">
+        <canvas aria-hidden="true"></canvas>
+        <noscript><style is:inline>#water { background: url(/sky/still.webp) 50% 50% / cover !important; }</style></noscript>
+        <div class="open-text">
+          <h1>Kartikey Tiwari</h1>
+          <div class="open-side">
+            <p><a id="now" href={floating[0].href} data-id={floating[0].id} aria-haspopup="dialog">{floating[0].line}</a></p>
+            <p class="open-links"><a href="#best">Best work</a> <a href="#everything">Everything else</a> <button type="button" id="drift" hidden>Pause</button></p>
+          </div>
+        </div>
       </div>
     </section>
 
-    {sections.map((s) => (
-      <section class:list={["set", s.moons.length && "set-moon"]} id={s.id} data-tone={s.id} aria-labelledby={`${s.id}-h`}>
+    <section class="best" id="best" data-tone="best" aria-labelledby="best-h">
+      <div class="head">
+        <h2 id="best-h">{best.title}</h2>
+        <p>{best.intro}</p>
+      </div>
+      {best.rows.map((row) => (
+        <>
+          {row.head && <div class="sub"><h3>{row.head}</h3><p>{row.note}</p></div>}
+          <div class:list={["b", `b-${row.as}`, row.flip && "flip"]} style={`--sum:${sum(row.photos).toFixed(4)};--count:${row.photos.length}`}>
+            {row.photos.map((p) => <Frame p={p} sizes={bestSizes(row, p)} more={row.more} />)}
+          </div>
+        </>
+      ))}
+    </section>
+
+    <section class="bridge" id="everything" data-tone="best" aria-labelledby="bridge-h">
+      <div class="head">
+        <h2 id="bridge-h">Daylight to dark</h2>
+        <p>Everything else, sorted by the light it was taken in. The strip below is ten photographs that share one horizon.</p>
+      </div>
+      <div id="horizon" data-start={DUSK} aria-hidden="true">
+        {strip.tiles.map((t, i) => (
+          <img
+            alt="" draggable="false" decoding="async"
+            data-src={`/horizon/${i}.webp`} data-srcset={`/horizon/${i}-s.webp ${Math.round(t.w * 800)}w, /horizon/${i}.webp ${Math.round(t.w * 1400)}w`}
+            sizes={`${Math.round(t.w * 64)}vh`} width={Math.round(t.w * 1400)} height="1400"
+          />
+        ))}
+      </div>
+    </section>
+
+    {rest.map((s) => (
+      <section class="set" id={s.id} data-tone={s.id} aria-labelledby={`${s.id}-h`}>
         <div class="head">
           <h2 id={`${s.id}-h`}>{s.title}</h2>
           <p>{s.intro}</p>
         </div>
 
         {s.rows.map((row, r) => (
-          <div class:list={["row", row.solo && "solo", r % 2 && "odd", row.photos.length === 1 && !row.solo && row.photos[0].ar > 1.7 && "bleed"]} style={`--sum:${sum(row.photos).toFixed(4)};--count:${row.photos.length}`}>
-            {row.photos.map((p) => (
-              <figure class:list={[p.ar < 1.1 ? "tall" : "wide"]} style={`--ar:${p.ar.toFixed(4)}`}>
-                <a
-                  id={`p-${p.id}`} href={url(largest(p))} data-photo={p.id} data-n={p.n}
-                  data-srcset={srcset(p)} data-nw={largest(p).w} data-ar={p.ar.toFixed(4)} data-alt={p.alt} data-line={p.line}
-                  aria-haspopup="dialog" style={`background-color:${p.color}`}
-                >
-                  <img
-                    src={url(atLeast(p, 700))} srcset={srcset(p)} sizes={sizes(p, row.photos, !!row.solo)}
-                    width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async"
-                    style={`background-image:url(${p.lqip})`}
-                  />
-                </a>
-                <figcaption>{p.line}{row.more && <span>{row.more}</span>}</figcaption>
-              </figure>
-            ))}
+          <div class:list={["row", row.solo && "solo", r % 2 && "odd", row.photos.length === 1 && !row.solo && row.photos[0].ar > 1.7 && "bleed"]} style={`--sum:${sum(row.photos).toFixed(4)}`}>
+            {row.photos.map((p) => <Frame p={p} sizes={row.solo ? wide(p, 52) : sizes(p, row.photos)} more={row.more} />)}
           </div>
         ))}
 
@@ -98,7 +116,7 @@ const sizes = (p: Photo, row: Photo[], solo: boolean) => {
             {s.moons.map((p) => (
               <li>
                 <a
-                  id={`p-${p.id}`} href={url(largest(p))} data-photo={p.id} data-n={p.n}
+                  id={p.section === s.id ? `p-${p.id}` : undefined} href={url(largest(p))} data-photo={p.id} data-n={p.n}
                   data-srcset={srcset(p)} data-nw={largest(p).w} data-ar={p.ar.toFixed(4)} data-alt={p.alt} data-line={p.line} aria-haspopup="dialog"
                 >
                   <img src={`/moons/${p.id}.webp`} width="480" height="480" alt={p.alt} loading="lazy" decoding="async" />
@@ -158,7 +176,8 @@ const sizes = (p: Photo, row: Photo[], solo: boolean) => {
     </div>
   </dialog>
 
-  <script type="application/json" id="horizon-data" set:html={JSON.stringify(opening)} />
+  <script type="application/json" id="water-data" set:html={JSON.stringify(floating)} />
+  <script type="application/json" id="horizon-data" set:html={JSON.stringify(strip)} />
   <script>
     import "../scripts/site";
   </script>

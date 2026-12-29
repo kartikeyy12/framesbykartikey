@@ -1,10 +1,10 @@
 import { openPhoto } from "./viewer";
 
-/* The opening screen: ten photographs sharing one horizon, drifting past in a loop.
+/* The strip between the best work and everything else: ten photographs sharing one horizon, drifting past in a loop.
    It keeps its own slow pace. Resting the pointer towards an edge leans the drift that way, and dragging
    moves it by hand, but every change of speed is eased over a second or more, so a quick hand never makes a quick picture. */
 
-interface Data { width: number; tiles: { x: number; w: number }[]; photos: { id: string; from: number; mid: number; line: string; href: string; tone: string }[] }
+interface Data { width: number; tiles: { x: number; w: number }[]; photos: { id: string; from: number; mid: number; line: string; href: string }[] }
 
 // speeds are in strip heights per second
 const DRIFT = 0.026;
@@ -15,19 +15,16 @@ const box = document.querySelector<HTMLElement>("#horizon");
 const source = document.querySelector("#horizon-data");
 if (box && source) {
   const { width: LOOP, tiles, photos }: Data = JSON.parse(source.textContent!);
-  const section = box.closest<HTMLElement>(".open")!;
-  const line = document.querySelector<HTMLAnchorElement>("#now")!;
-  const toggle = document.querySelector<HTMLButtonElement>("#drift")!;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const root = document.documentElement;
   const mod = (v: number, m: number) => ((v % m) + m) % m;
 
   const imgs = [...box.querySelectorAll<HTMLImageElement>("img")];
   let W = 0, H = 0;
   let centre = photos[Number(box.dataset.start)].mid; // place on the loop at the middle of the screen
-  let speed = 0, lean = 0, paused = reduce.matches, visible = true;
+  let speed = 0, lean = 0, visible = false;
+  const paused = () => reduce.matches || document.documentElement.hasAttribute("data-paused"); // the Pause button on the opening screen stops this too
   let held = false, moved = 0, startX = 0, startAt = 0, aim = 0; // dragging
-  let last = 0, raf = 0, shown = Number(box.dataset.start);
+  let last = 0, raf = 0, close = false; // close: near enough to the screen to start loading
 
   const place = () => {
     const span = W / H;
@@ -35,7 +32,7 @@ if (box && source) {
       // nearest copy of this tile to the middle of the screen
       const t = tiles[i];
       const off = mod(t.x + t.w / 2 - centre + LOOP / 2, LOOP) - LOOP / 2 - t.w / 2;
-      const near = off < span / 2 + 1.2 && off + t.w > -span / 2 - 1.2;
+      const near = close && off < span / 2 + 1.2 && off + t.w > -span / 2 - 1.2;
       if (near && im.dataset.src) { // load a tile a little before it is needed
         im.srcset = im.dataset.srcset!;
         im.src = im.dataset.src;
@@ -53,17 +50,6 @@ if (box && source) {
     return i;
   };
 
-  const caption = () => {
-    const i = photoAt(mod(centre, LOOP));
-    if (i === shown) return;
-    shown = i;
-    const p = photos[i];
-    line.classList.add("turning");
-    setTimeout(() => { line.textContent = p.line; line.href = p.href; line.dataset.id = p.id; line.classList.remove("turning"); }, reduce.matches ? 0 : 600);
-    section.dataset.tone = p.tone;
-    if (section.dataset.current !== undefined) root.dataset.tone = p.tone;
-  };
-
   const frame = (now: number) => {
     raf = 0;
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
@@ -73,14 +59,13 @@ if (box && source) {
       centre += (aim - centre) * (1 - Math.exp(-dt / 0.28));
       speed = Math.max(-0.5, Math.min(0.5, (centre - before) / dt));
     } else {
-      const want = paused ? 0 : DRIFT + lean * LEAN;
+      const want = paused() ? 0 : DRIFT + lean * LEAN;
       speed += (want - speed) * (1 - Math.exp(-dt / EASE));
       centre += speed * dt;
     }
     if (!held) centre = mod(centre, LOOP);
     place();
-    caption();
-    if (visible && (held || !paused || Math.abs(speed) > 0.0005)) raf = requestAnimationFrame(frame);
+    if (visible && (held || !paused() || Math.abs(speed) > 0.0005)) raf = requestAnimationFrame(frame);
   };
   const wake = () => { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
@@ -109,20 +94,10 @@ if (box && source) {
   box.addEventListener("click", (e) => {
     if (moved > 8) return;
     const at = mod(centre + (e.clientX - box.getBoundingClientRect().left - W / 2) / H, LOOP);
-    openPhoto(photos[photoAt(at)].id, line);
+    openPhoto(photos[photoAt(at)].id, document.querySelector<HTMLElement>("#bridge-h")!);
   });
-  line.addEventListener("click", (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    openPhoto(line.dataset.id!, line);
-  });
-
-  const label = () => { toggle.textContent = paused ? "Play" : "Pause"; };
-  toggle.addEventListener("click", () => { paused = !paused; label(); wake(); });
-  label();
-  toggle.hidden = false;
-
   new ResizeObserver(() => { W = box.clientWidth; H = box.clientHeight; place(); wake(); }).observe(box);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(box);
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { close = true; o.disconnect(); place(); wake(); } }, { rootMargin: "900px" }).observe(box);
   box.classList.add("on");
 }

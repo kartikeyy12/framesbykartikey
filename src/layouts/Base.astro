@@ -1,12 +1,12 @@
 ---
 import "../styles/global.css";
-interface Props { title: string; description: string; noindex?: boolean; tone?: string }
-const { title, description, noindex = false, tone = "daylight" } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean; tone?: string; over?: boolean }
+const { title, description, noindex = false, tone = "best", over = false } = Astro.props;
 const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const shareImage = Astro.site ? new URL("/og.jpg", Astro.site).href : undefined;
 ---
 <!doctype html>
-<html lang="en" data-tone={tone}>
+<html lang="en" data-tone={tone} data-over={over}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -21,9 +21,9 @@ const shareImage = Astro.site ? new URL("/og.jpg", Astro.site).href : undefined;
     {shareImage && <meta property="og:image" content={shareImage} />}
     {shareImage && <meta property="og:image:width" content="1200" />}
     {shareImage && <meta property="og:image:height" content="630" />}
-    {shareImage && <meta property="og:image:alt" content="A bull and two people on a beach at sunset, their horizon running on into a river on one side and the wing of a plane at dusk on the other." />}
+    {shareImage && <meta property="og:image:alt" content="Photographs standing on still water at sunset. The nearest are a man leading a bull along a beach and a red and white lighthouse." />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#dde5ea" />
+    <meta name="theme-color" content="#0a0b0e" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />

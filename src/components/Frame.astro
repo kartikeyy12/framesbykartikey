@@ -1,0 +1,20 @@
+---
+// One photograph with its line underneath. Opens in the viewer; without JavaScript it links to the full file.
+import { atLeast, largest, srcset, url, type Photo } from "../data/photos";
+interface Props { p: Photo; sizes: string; more?: string; class?: string; anchor?: boolean }
+const { p, sizes, more, class: extra, anchor = true } = Astro.props;
+---
+<figure class:list={[p.ar < 1.1 ? "tall" : "wide", extra]} style={`--ar:${p.ar.toFixed(4)}`}>
+  <a
+    id={anchor ? `p-${p.id}` : undefined} href={url(largest(p))} data-photo={p.id} data-n={p.n}
+    data-srcset={srcset(p)} data-nw={largest(p).w} data-ar={p.ar.toFixed(4)} data-alt={p.alt} data-line={p.line}
+    aria-haspopup="dialog" style={`background-color:${p.color}`}
+  >
+    <img
+      src={url(atLeast(p, 700))} srcset={srcset(p)} sizes={sizes}
+      width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async"
+      style={`background-image:url(${p.lqip})`}
+    />
+  </a>
+  <figcaption>{p.line}{more && <span>{more}</span>}</figcaption>
+</figure>

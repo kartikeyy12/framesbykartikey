@@ -1,4 +1,20 @@
 {
+ "water": [
+  "sunset-shoreline-silhouettes",
+  "exex-390",
+  "img-2723",
+  "dsc-1879",
+  "img-2889",
+  "hrs01542",
+  "plane-wing",
+  "dsc-5835",
+  "img-4252",
+  "exex-331",
+  "img-1122",
+  "exex-373",
+  "fbk-108",
+  "exex-12"
+ ],
  "horizon": [
   {
    "id": "img-1630",
@@ -54,36 +70,112 @@
  ],
  "sections": [
   {
-   "id": "daylight",
-   "title": "Daylight",
-   "intro": "A blue boat, a sleeping dog and the same chimney twice.",
+   "id": "best",
+   "title": "Best work",
+   "intro": "The ones I’d show you first.",
    "rows": [
     {
-     "solo": "img-1630",
-     "more": "The rain had either just stopped or was about to start, and the water was in no hurry to say which."
+     "as": "lead",
+     "photos": [
+      "hrs01542"
+     ]
+    },
+    {
+     "as": "offset",
+     "photos": [
+      "img-2657",
+      "exex-390"
+     ]
+    },
+    {
+     "as": "spot",
+     "photos": [
+      "sunset-shoreline-silhouettes"
+     ],
+     "more": "Nobody here is watching the sunset. The man is watching his step, the child is watching the man, and the bull just wants to get home."
+    },
+    {
+     "as": "drop",
+     "photos": [
+      "img-2889",
+      "plane-wing"
+     ]
+    },
+    {
+     "as": "even",
+     "photos": [
+      "img-4252",
+      "exex-389"
+     ]
+    },
+    {
+     "as": "even",
+     "head": "Events",
+     "note": "College stages, bands and festivals.",
+     "photos": [
+      "dsc-0916"
+     ]
+    },
+    {
+     "as": "even",
+     "photos": [
+      "exex-331",
+      "dsc-1879"
+     ]
+    },
+    {
+     "as": "even",
+     "photos": [
+      "dsc-0764",
+      "exex-373",
+      "dsc-5835"
+     ]
+    },
+    {
+     "as": "lead",
+     "flip": true,
+     "photos": [
+      "fbk-108"
+     ]
+    },
+    {
+     "as": "even",
+     "photos": [
+      "img-1122"
+     ]
+    },
+    {
+     "as": "sky",
+     "photos": [
+      "img-2482",
+      "dsc-7222"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daylight",
+   "title": "Daylight",
+   "intro": "A crow, a sleeping dog and the same chimney twice.",
+   "rows": [
+    {
+     "solo": "img-4385"
     },
     [
      "img-9685",
-     "hrs01542"
-    ],
-    [
-     "img-2657",
-     "img-4385"
-    ],
-    {
-     "solo": "img-1965"
-    },
-    [
-     "exex-390",
-     "dsc-4825"
+     "file-000000003e688211b1d3e5cf64c42067"
     ],
     [
      "img-1124"
     ],
     [
      "img-4527",
-     "file-000000003e688211b1d3e5cf64c42067",
-     "img-0559"
+     "img-0559",
+     "img-1965"
+    ],
+    [
+     "img-1630",
+     "dsc-4825"
     ]
    ]
   },
@@ -93,35 +185,25 @@
    "intro": "The sun low, or only just gone. Most of these are over water.",
    "rows": [
     {
-     "solo": "sunset-shoreline-silhouettes",
-     "more": "The man is watching his step, the child is watching the man, and the bull just wants to get home."
+     "solo": "img-2426"
     },
-    [
-     "img-2889",
-     "img-2723"
-    ],
     [
      "img-3982"
     ],
     [
      "img-8093",
      "img-4310",
-     "img-2426"
+     "img-3974"
     ],
     {
-     "solo": "plane-wing",
-     "more": "You spend the whole flight with your forehead against cold plastic, and you land more tired than everybody else."
+     "solo": "img-2723",
+     "more": "They were probably asleep with the blind down, while the rest of us stood on a hill admiring their handwriting."
     },
     [
      "img-1961",
-     "img-4252"
+     "img-3892"
     ],
     [
-     "img-3892",
-     "exex-389"
-    ],
-    [
-     "img-3974",
      "img-3463",
      "img-1968"
     ]
@@ -154,34 +236,19 @@
    "intro": "College events, and the people on both sides of the stage. The Exposure Explorers mark on some of these belongs to our photography club.",
    "rows": [
     [
-     "dsc-0916"
-    ],
-    [
      "dsc-4625",
-     "dsc-1879"
-    ],
-    [
-     "dsc-0764",
-     "dsc-1033"
-    ],
-    [
-     "dsc-4551",
-     "exex-331"
-    ],
-    [
-     "dsc-5835"
+     "dsc-3484"
     ],
     [
      "exex-067",
      "img-0852"
     ],
     [
-     "dsc-5868",
-     "dsc-3484"
+     "dsc-4551"
     ],
     [
-     "eex-9674",
-     "eex-9621"
+     "dsc-5868",
+     "eex-9674"
     ],
     [
      "dsc-4117",
@@ -190,9 +257,6 @@
     [
      "exex-348",
      "dsc-2106"
-    ],
-    [
-     "exex-373"
     ],
     [
      "dsc-4130",
@@ -211,6 +275,10 @@
      "exex-201"
     ],
     [
+     "eex-9621",
+     "dsc-1033"
+    ],
+    [
      "eex-9667",
      "dsc-2948"
     ],
@@ -227,25 +295,19 @@
   {
    "id": "dark",
    "title": "Dark",
-   "intro": "Stars, a lighthouse, and one stripe of light on a staircase.",
+   "intro": "Stars, a city from above, and one stripe of light on a staircase.",
    "rows": [
     {
      "solo": "img-9413",
      "more": "I didn’t call out. Some people look most like themselves when they’ve forgotten you’re there."
     },
     [
-     "fbk-108",
-     "img-8729"
-    ],
-    [
-     "img-1122"
-    ],
-    [
      "img-2353",
      "img-3082"
     ],
     [
-     "exex-10"
+     "exex-10",
+     "img-8729"
     ]
    ]
   },
@@ -277,11 +339,11 @@
    "alt": "A dog asleep in dappled light under trees, beside a yellow wall."
   },
   "hrs01542": {
-   "line": "One of us was standing in the leaves, pretending to be invisible. The other one was the cow.",
+   "line": "We saw each other at the same time. Betul.",
    "alt": "A white cow standing in dense green undergrowth."
   },
   "img-2657": {
-   "line": "A bird seen from above, for once.",
+   "line": "An eagle over the water at Betul, seen from above for once.",
    "alt": "A bird of prey flying over dark water."
   },
   "img-4385": {
@@ -293,7 +355,7 @@
    "alt": "Looking down the middle of an eight-sided staircase that turns inward to a small dark floor."
   },
   "exex-390": {
-   "line": "Look at the railing. There’s a man up there with his back to all of us.",
+   "line": "Betul lighthouse. There’s a man at the railing with his back to all of us.",
    "alt": "A red-and-white striped lighthouse among palm fronds at dusk."
   },
   "img-1124": {
@@ -317,7 +379,7 @@
    "alt": "White five-petalled flowers and wet green leaves."
   },
   "sunset-shoreline-silhouettes": {
-   "line": "Nobody here is watching the sunset.",
+   "line": "My best click yet.",
    "alt": "Silhouettes of a bull and two people on a beach against an orange sunset."
   },
   "img-2889": {
@@ -565,7 +627,7 @@
    "alt": "Silhouetted people seated on tiered steps outdoors, a green laser crossing the sky."
   },
   "img-2482": {
-   "line": "The small light beside it is Venus.",
+   "line": "The small light beside the moon is Venus.",
    "alt": "A thin crescent moon with a bright point beside it."
   },
   "img-2643": {
@@ -573,7 +635,7 @@
    "alt": "A half moon with its craters visible."
   },
   "dsc-7222": {
-   "line": "Half, tipped over.",
+   "line": "Half a moon, craters and all.",
    "alt": "A half moon, lit from below right, its craters visible."
   },
   "exex-1": {
