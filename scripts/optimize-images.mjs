@@ -1,6 +1,8 @@
-// Builds web derivatives from ./originals (never modified) into ./public/photos
-// and writes src/data/photos.generated.json. Run: npm run images [-- --force]
-import { readdir, mkdir, stat, writeFile, access } from "node:fs/promises";
+// Builds WebP derivatives from ./originals (never modified) into ./public/photos and updates
+// src/data/photos.generated.json. Photos already in the manifest are kept even when their original
+// isn't in ./originals, so you can add new photos without copying the whole archive back in.
+// Run: npm run images [-- --force]
+import { readdir, readFile, mkdir, stat, writeFile, access } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -12,11 +14,6 @@ const FORCE = process.argv.includes("--force");
 const LONG_EDGES = [480, 1000, 1800, 2800]; // long-edge targets; never upscaled
 const QUALITY = 80;
 const OPTS = { failOn: "none", limitInputPixels: false };
-
-// Held back: too small to show well (459x668).
-const EXCLUDE = new Set([
-  "IMG_5631.JPG.jpeg",
-]);
 
 const slug = (f) =>
   path.parse(f).name.replace(/\.(jpe?g|png)$/i, "").replace(/\s*\(\d+\)$/, "")
@@ -72,7 +69,7 @@ async function processOne(file) {
 }
 
 await mkdir(OUT, { recursive: true });
-const files = (await walk(SRC)).filter((f) => !EXCLUDE.has(path.basename(f)));
+const files = await walk(SRC);
 const ids = new Set();
 const results = [];
 for (const f of files) {
@@ -82,6 +79,8 @@ for (const f of files) {
   results.push(r);
   console.log(r.id.padEnd(14), `${r.w}x${r.h}`.padEnd(11), r.variants.map((v) => `${v.w}w:${Math.round(v.bytes / 1024)}K`).join(" "));
 }
-await writeFile(MANIFEST, JSON.stringify(results, null, 1));
-const total = results.flatMap((r) => r.variants).reduce((s, v) => s + v.bytes, 0);
-console.log(`\n${results.length} photos, ${(total / 1048576).toFixed(1)} MB of derivatives`);
+const old = JSON.parse(await readFile(MANIFEST, "utf8").catch(() => "[]"));
+const all = [...old.filter((o) => !ids.has(o.id)), ...results];
+await writeFile(MANIFEST, JSON.stringify(all, null, 1));
+const total = all.flatMap((r) => r.variants).reduce((s, v) => s + v.bytes, 0);
+console.log(`\n${all.length} photos, ${(total / 1048576).toFixed(1)} MB of derivatives`);

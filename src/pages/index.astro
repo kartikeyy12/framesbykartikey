@@ -1,234 +1,137 @@
 ---
 import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
-import { collections, inCollection, photos, srcset, url, type Photo } from "../data/photos";
-import { layoutField, type FieldIn, type FieldTier } from "../data/field";
-import { RANK, type Tier } from "../data/ranking";
+import { atLeast, largest, photos, sections, srcset, url, type Photo } from "../data/photos";
 
 const EMAIL = "kartikey120207@gmail.com";
-const mid = (p: Photo) => p.variants[Math.min(1, p.variants.length - 1)];
-const big = (p: Photo) => p.variants[p.variants.length - 1];
-const ar = (p: Photo) => p.w / p.h;
-const kindOf = (p: Photo) => (ar(p) > 1.15 ? "land" : ar(p) < 0.9 ? "port" : "sq");
+const START = "sunset-shoreline-silhouettes"; // the photograph that stands open on the first screen
+const start = Math.max(0, photos.findIndex((p) => p.id === START));
 
-/* ── Opening field ────────────────────────────────────────────────────────────
-   The top of the ranking (S, A and the start of B) goes on the field. Rank decides
-   distance from the centre and print size; see src/data/field.ts. A landscape layout
-   serves wide screens, a second one shaped for portrait screens serves phones and tablets. */
-const FIELD_COUNT = 32;
-const fieldPhotos = RANK.slice(0, FIELD_COUNT).flatMap((id) => photos.find((p) => p.id === id) ?? []);
-const fieldIn: FieldIn[] = fieldPhotos.map((p) => ({ id: p.id, ar: ar(p), tier: p.tier as FieldTier }));
-const wide = layoutField(fieldIn, 96, 40);
-const tall = layoutField(fieldIn, 40, 82);
-const fieldItems = fieldPhotos.map((p, i) => ({ p, a: wide.items[i], b: tall.items[i] }));
+// What the opening strip needs to know about each photograph.
+const strip = photos.map((p) => ({ id: p.id, ar: +p.ar.toFixed(4), line: p.line, alt: p.alt, src: url(atLeast(p, 900)), hi: url(atLeast(p, 1700)) }));
 
-/* ── Catalogue ────────────────────────────────────────────────────────────────
-   Each collection is shown in rank order. Hero prints (S) stand alone, centred and large;
-   everything else pairs up and steps down in size with its tier. 24 columns on desktop, 6 on mobile. */
-const DS: Record<Tier, Record<string, number>> = {
-  S: { land: 18, port: 10, sq: 14 },
-  A: { land: 12, port: 8, sq: 10 },
-  B: { land: 10, port: 6, sq: 8 },
-  C: { land: 8, port: 6, sq: 6 },
+// Photographs in a row share one height, so each takes a share of the width equal to its shape.
+const sum = (ps: Photo[]) => ps.reduce((t, p) => t + p.ar, 0);
+const sizes = (p: Photo, row: Photo[], solo: boolean) => {
+  const pair = row.length > 1 && p.ar < 1.1;
+  const wide = solo ? `min(52vw, ${Math.round(p.ar * 86)}vh)` : `min(${Math.round((p.ar / sum(row)) * 96)}vw, ${Math.round(p.ar * 86)}vh)`;
+  return `(max-width: 719px) ${pair ? 50 : 100}vw, ${wide}`;
 };
-const MS: Record<Tier, Record<string, number>> = {
-  S: { land: 6, port: 6, sq: 6 },
-  A: { land: 6, port: 5, sq: 5 },
-  B: { land: 5, port: 4, sq: 4 },
-  C: { land: 4, port: 4, sq: 4 }, // never below 4 of 6, so two photographs can't share a row on a phone
-};
-interface Cell { p: Photo; ds: number; dc: number; ms: number; mc: number }
-interface Row { tier: Tier; align: string; cells: Cell[] }
-
-function compose(items: Photo[]): Row[] {
-  const rows: Row[] = [];
-  const queue = [...items];
-  const dsOf = (p: Photo) => DS[p.tier][kindOf(p)];
-  let n = 0; // photographs placed so far, for the mobile left/right alternation
-  for (let r = 0; queue.length; r++) {
-    const a = queue.shift()!;
-    const group = [a];
-    if (a.tier === "S") {
-      // a hero print that leaves room beside it gets the next photograph that fits (rank order, skipping other heroes); a wide hero stays alone
-      const room = 22 - dsOf(a);
-      const k = queue.slice(0, 3).findIndex((p) => p.tier !== "S" && dsOf(p) <= room);
-      if (k >= 0) group.push(...queue.splice(k, 1));
-    } else if (queue[0] && queue[0].tier !== "S") {
-      group.push(queue.shift()!);
-      // an odd photograph left at the end joins the last row instead of standing alone
-      const c = queue[0];
-      if (queue.length === 1 && c.tier !== "S" && group.reduce((t, p) => t + dsOf(p), dsOf(c)) <= 24) group.push(queue.shift()!);
-    }
-    const ds = group.map(dsOf);
-    const ms = group.map((p) => MS[p.tier][kindOf(p)]);
-    const mc = group.map((_, k) => (group[k].tier === "S" || (n + k) % 2 === 0 ? 1 : 7 - ms[k]));
-    n += group.length;
-
-    let dc: number[];
-    if (group.length === 1) dc = [a.tier === "S" ? 1 + (24 - ds[0]) / 2 : r % 2 ? 25 - ds[0] - 1 : 2];
-    else if (group.length === 3) {
-      const slack = 24 - ds[0] - ds[1] - ds[2];
-      const lead = Math.min(1, slack >> 1);
-      const gap = (slack - lead) >> 1;
-      dc = [1 + lead, 1 + lead + ds[0] + gap, 1 + lead + ds[0] + gap + ds[1] + gap];
-    } else {
-      // higher rank goes left on even rows and right on odd rows; edge offsets vary so the page doesn't read as two flush columns
-      const slack = 24 - ds[0] - ds[1];
-      const offA = Math.min([0, 2, 1][r % 3], slack >> 1);
-      const offB = Math.min([2, 0, 1][r % 3], slack - offA);
-      const left = r % 2 ? 1 : 0;
-      const right = 1 - left;
-      dc = [0, 0];
-      dc[left] = 1 + offA;
-      dc[right] = 25 - ds[right] - offB;
-    }
-    rows.push({
-      tier: a.tier,
-      align: a.tier === "S" ? "center" : ["end", "start", "center"][r % 3],
-      cells: group.map((p, k) => ({ p, ds: ds[k], dc: dc[k], ms: ms[k], mc: mc[k] })),
-    });
-  }
-  return rows;
-}
-
-const sizesFor = (w: number) =>
-  `(max-aspect-ratio: 1/1) and (max-width: 600px) ${Math.round(w * 2.3)}vw, (max-aspect-ratio: 1/1) ${Math.round(w * 1.6)}vw, ${Math.round(w * 1.4)}vw`;
 ---
 <Base
-  title="framesbykartikey | Photographs by Kartikey Tiwari"
-  description="Photographs by Kartikey Tiwari: college events, the night sky and everyday scenes."
+  title="Kartikey Tiwari, photographs | framesbykartikey"
+  description="Photographs by Kartikey Tiwari, arranged from daylight to dark: open water, stage lights, night skies and the moon."
 >
+  <a class="skip" href="#daylight">Skip to the photographs</a>
   <header class="top">
-    <a class="mark" href="#top" aria-label="framesbykartikey, back to the top">
-      <Logo />
-      <span>framesbykartikey</span>
-    </a>
-    <nav aria-label="Sections">
-      {collections.map((c) => <a class="n-set" href={`#${c.id}`}>{c.title}</a>)}
+    <a class="mark" href="#top" aria-label="FBK, frames by kartikey. Back to the top"><Logo /></a>
+    <nav class="scrub" aria-label="Sections, daylight to dark">
+      {sections.map((s) => <a href={`#${s.id}`} data-for={s.id} style={`--n:${s.photos.length}`}><span>{s.title}</span></a>)}
+      <i aria-hidden="true"></i>
+    </nav>
+    <nav class="links" aria-label="Page">
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="field" data-tone="light" aria-label="Photographs"
-      style={`--hw:${wide.halfW};--hh:${wide.halfH};--hwp:${tall.halfW};--hhp:${tall.halfH}`}>
-      <div class="plane">
-        {fieldItems.map(({ p, a, b }, i) => (
-          <a
-            class="fi"
-            href={url(big(p))}
-            data-photo
-            data-field
-            data-set={p.collection}
-            data-tier={p.tier}
-            tabindex="-1"
-            aria-hidden="true"
-            style={`--x:${a.x};--y:${a.y};--xp:${b.x};--yp:${b.y};--w:${a.w};--ar:${ar(p).toFixed(4)};--i:${i};--tint:${p.color}`}
-          >
-            <img
-              src={url(p.variants[0])}
-              srcset={p.variants.slice(0, p.tier === "S" ? 3 : 2).map((v) => `${url(v)} ${v.w}w`).join(", ")}
-              sizes={sizesFor(a.w)}
-              width={p.w}
-              height={p.h}
-              alt=""
-              loading={i < 6 ? "eager" : "lazy"}
-              fetchpriority={i === 0 ? "high" : undefined}
-              decoding="async"
-              style={`background-image:url(${p.lqip})`}
-            />
-          </a>
-        ))}
+    <section class="open" data-tone="daylight" aria-label="All photographs, daylight to dark">
+      <canvas
+        id="strip" tabindex="0" role="slider"
+        aria-label="Photographs, daylight to dark. Arrow keys move, Enter opens."
+        aria-valuemin="1" aria-valuemax={photos.length} aria-valuenow={start + 1} aria-valuetext={photos[start].alt}
+        data-start={start}
+      ></canvas>
+      <noscript><img class="still" src="/strip.webp" alt="Thin slices of every photograph side by side, bright to dark." /></noscript>
+      <div class="open-bar">
+        <h1>Kartikey Tiwari</h1>
+        <p id="strip-line">{photos[start].line}</p>
+        <p class="hint"><span class="hint-m">{photos.length} photographs, daylight to dark. Move across them.</span><span class="hint-t">{photos.length} photographs, daylight to dark. Slide a finger across.</span></p>
       </div>
     </section>
-    <div class="field-bar">
-      <h1>Kartikey Tiwari</h1>
-      <p class="hint"><span class="hint-m">Move the cursor to explore</span><span class="hint-t">Drag to explore</span></p>
-      <a class="cat" href="#events">Catalogue <span aria-hidden="true">↓</span></a>
-    </div>
 
-    {collections.map((c, ci) => {
-      const items = inCollection(c.id);
-      return (
-        <section class="set" id={c.id} data-tone={c.id === "sky" ? "dark" : "light"} aria-labelledby={`${c.id}-h`}>
-          <div class="set-head">
-            <span class="n">{String(ci + 1).padStart(2, "0")}</span>
-            <h2 id={`${c.id}-h`}>{c.title}</h2>
-            <span>{items.length} photographs</span>
-          </div>
-          <div class="grid">
-            {compose(items).map((row) => (
-              <div class="row" data-tier={row.tier} style={`--al:${row.align}`}>
-                {row.cells.map(({ p, ds, dc, ms, mc }) => (
-                  <a
-                    class="ph"
-                    href={url(big(p))}
-                    data-photo
-                    data-set={c.id}
-                    data-label={c.title}
-                    data-ar={ar(p).toFixed(4)}
-                    data-nw={big(p).w}
-                    data-srcset={srcset(p)}
-                    data-alt={p.alt}
-                    aria-haspopup="dialog"
-                    style={`--ar:${ar(p).toFixed(4)};--ds:${ds};--dc:${dc};--ms:${ms};--mc:${mc};--tint:${p.color}`}
-                  >
-                    <img
-                      src={url(mid(p))}
-                      srcset={srcset(p)}
-                      sizes={`(min-width: 720px) ${Math.round((ds / 24) * 100)}vw, ${Math.round((ms / 6) * 100)}vw`}
-                      width={p.w}
-                      height={p.h}
-                      alt={p.alt}
-                      loading="lazy"
-                      fetchpriority="low"
-                      decoding="async"
-                      style={`background-image:url(${p.lqip})`}
-                    />
-                  </a>
-                ))}
-              </div>
+    {sections.map((s) => (
+      <section class:list={["set", s.moons.length && "set-moon"]} id={s.id} data-tone={s.id} aria-labelledby={`${s.id}-h`}>
+        <div class="head">
+          <h2 id={`${s.id}-h`}>{s.title}</h2>
+          <p>{s.intro}</p>
+        </div>
+
+        {s.rows.map((row, r) => (
+          <div class:list={["row", row.solo && "solo", r % 2 && "odd", row.photos.length === 1 && !row.solo && row.photos[0].ar > 1.7 && "bleed"]} style={`--sum:${sum(row.photos).toFixed(4)};--count:${row.photos.length}`}>
+            {row.photos.map((p) => (
+              <figure class:list={[p.ar < 1.1 ? "tall" : "wide"]} style={`--ar:${p.ar.toFixed(4)}`}>
+                <a
+                  id={`p-${p.id}`} href={url(largest(p))} data-photo={p.id} data-n={p.n}
+                  data-srcset={srcset(p)} data-nw={largest(p).w} data-ar={p.ar.toFixed(4)} data-alt={p.alt} data-line={p.line}
+                  aria-haspopup="dialog" style={`background-color:${p.color}`}
+                >
+                  <img
+                    src={url(atLeast(p, 700))} srcset={srcset(p)} sizes={sizes(p, row.photos, !!row.solo)}
+                    width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async"
+                    style={`background-image:url(${p.lqip})`}
+                  />
+                </a>
+                <figcaption>{p.line}{row.more && <span>{row.more}</span>}</figcaption>
+              </figure>
             ))}
           </div>
-        </section>
-      );
-    })}
+        ))}
 
-    <section class="about" id="about" data-tone="light" aria-labelledby="about-h">
-      <h2 id="about-h" class="label">About</h2>
-      <div class="copy">
+        {s.moons.length > 0 && (
+          <ul class="moons">
+            {s.moons.map((p) => (
+              <li>
+                <a
+                  id={`p-${p.id}`} href={url(largest(p))} data-photo={p.id} data-n={p.n}
+                  data-srcset={srcset(p)} data-nw={largest(p).w} data-ar={p.ar.toFixed(4)} data-alt={p.alt} data-line={p.line} aria-haspopup="dialog"
+                >
+                  <img src={`/moons/${p.id}.webp`} width="480" height="480" alt={p.alt} loading="lazy" decoding="async" />
+                </a>
+                <p>{p.line}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))}
+
+    <section class="about" id="about" data-tone="moon" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <div class="recall">
         <p>
-          I’m a third-year Electronics and Communication Engineering student at NIT Goa, and Vice-President of
-          Exposure Explorers, the college photography club.
+          A bull on a beach at sunset, led by a man on a rope. Someone smaller walks between them.
+          It’s one of the photographs above, so you can probably picture it.
+        </p>
+        <p>I can’t. I have aphantasia, which means I can’t call up images in my mind on purpose. A photograph is how I get a moment back.</p>
+        <button type="button" id="recall" data-open={START}>Show the photograph</button>
+      </div>
+      <div class="bio">
+        <p>
+          I’m a third-year Electronics and Communication Engineering student at NIT Goa, and Vice-President of Exposure
+          Explorers, the college photography club. I’ve also worked on the club’s social media, which drew more than
+          200,000 Instagram interactions over three months.
         </p>
         <p>
-          Photography, for me, is mostly paying attention. I look for the small things people walk past: an expression,
-          a pair of hands at work, the light on a wall for a few minutes in the evening. Some of it is events, some is
-          the sky, some is just an ordinary day. I don’t rank them while I’m shooting. They all pass quickly.
-        </p>
-        <p>
-          I have aphantasia, which means I can’t voluntarily picture things in my mind. Photographs are how I get a
-          moment back.
-        </p>
-        <p>
-          I’ve also contributed to the club’s social media, which drew more than 200,000 Instagram interactions
-          over three months.
+          I look for what people walk past: an expression, a pair of hands at work, light on a wall that will be gone in a
+          few minutes. Some of it is events, some is the sky, some is an ordinary day. I don’t rank them while I’m shooting.
         </p>
       </div>
     </section>
   </main>
 
-  <footer class="contact" id="contact" data-tone="light">
-    <h2 class="label">Contact</h2>
-    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-    <p class="fine">© {new Date().getFullYear()} Kartikey Tiwari</p>
+  <footer class="contact" id="contact" data-tone="moon">
+    <h2>Contact</h2>
+    <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    <p>© {new Date().getFullYear()} Kartikey Tiwari</p>
   </footer>
 
   <dialog id="viewer" aria-label="Photograph viewer">
     <div class="v-stage"><img id="v-img" alt="" /></div>
     <div class="v-bar">
-      <span id="v-count" aria-live="polite"></span>
+      <p id="v-line" aria-live="polite"></p>
+      <span id="v-count"></span>
       <div class="v-btns">
         <button type="button" id="v-prev">Previous</button>
         <button type="button" id="v-next">Next</button>
@@ -237,7 +140,8 @@ const sizesFor = (w: number) =>
     </div>
   </dialog>
 
+  <script type="application/json" id="strip-data" set:html={JSON.stringify(strip)} />
   <script>
-    import "../scripts/gallery";
+    import "../scripts/site";
   </script>
 </Base>

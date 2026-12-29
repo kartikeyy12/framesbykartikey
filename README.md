@@ -1,23 +1,30 @@
 # framesbykartikey
 
-Photography portfolio by Kartikey Tiwari. Astro (static) + a small vanilla TypeScript script.
+Kartikey Tiwari's photography portfolio. Astro (static) with a little plain TypeScript.
 
-## Run locally (WSL)
+## Run it (WSL)
 ```bash
 npm install
 npm run dev        # http://localhost:4321
 npm run build      # outputs dist/
 ```
+In WSL, check that `which node` points inside Linux (not `/mnt/c/...`) before `npm install`.
 
-## Photos
-Originals live in `originals/` (git-ignored, never edited). Web versions are committed in `public/photos/`.
-```bash
-npm run images           # builds only missing derivatives
-npm run images -- --force
-```
-Captions/alt text, collection and order are in `src/data/photos.ts`. Files held back from the build are listed in `scripts/optimize-images.mjs` (`EXCLUDE`).
+## How the site is arranged
+The photographs run from daylight to dark. `src/data/catalogue.json` holds everything you would edit by hand:
 
-## Ranking drives the layout
-`src/data/ranking.ts` holds all 69 photos in rank order (tiers S, A, B, C). That one list sets what sits at the centre of the opening field and how large each print is, and the order and size of every photograph in the catalogue. Reorder it and rebuild.
+- `sections`: the order of the page. Each entry in `rows` is a list of photographs that share a row, or a `solo` photograph with its words beside it.
+- `photos`: the line shown under each photograph, and its alt text.
 
-If you run this in WSL, check `which node` points inside Linux (not `/mnt/c/...`) before `npm install`.
+The build stops with a message if a photograph is missing its line, its web versions or its place on the page.
+
+## Add a photograph
+1. Put the original anywhere in `originals/` (git-ignored, never edited).
+2. `npm run images` makes the WebP versions in `public/photos/` and adds them to the manifest.
+3. Add its id to a row in `catalogue.json`, and its line and alt text under `photos`.
+4. `npm run derive` rebuilds the opening strip, the header bar and the moon crops.
+
+A new moon also needs its centre and diameter in `scripts/derive.mjs`.
+
+## Remove a photograph
+Take its id out of `sections` and `photos` in `catalogue.json`, delete its entry in `photos.generated.json` and its files in `public/photos/`, then run `npm run derive`.
