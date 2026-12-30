@@ -1,12 +1,4 @@
 {
-  "opening": [
-    {"id": "sunset-shoreline-silhouettes", "x": 0.5, "y": 0.84, "tall": {"x": 0.5, "y": 0.62, "fit": 1}, "from": [0.5, 0.42]},
-    {"id": "fbk-108", "x": 0.5, "y": 0.6, "tall": {"x": 0.52, "y": 0.2, "fit": 0.34}, "from": [0.5, 0.55]},
-    {"id": "img-2889", "x": 0.5, "y": 0.55, "tall": {"x": 0.62, "y": 0.5}, "from": [0.72, 0.72]},
-    {"id": "img-1122", "x": 0.5, "y": 0.5, "tall": {"x": 0.49, "y": 0.5}, "from": [0.5, 0.5]},
-    {"id": "img-2657", "x": 0.5, "y": 0.5, "tall": {"x": 0.47, "y": 0.5}, "from": [0.48, 0.5]},
-    {"id": "img-2482", "x": 0.5, "y": 0.5, "tall": {"x": 0.62, "y": 0.45, "fit": 0.3}, "from": [0.5, 0.5]}
-  ],
   "horizon": [
     {"id": "img-1630", "y": 0.635, "blend": 0.24},
     {"id": "img-3974", "y": 0.632, "blend": 0.22},
@@ -31,7 +23,7 @@
         {"as": "drop", "photos": ["img-2889", "plane-wing"]},
         {"as": "even", "photos": ["img-4252", "exex-389"]},
         {"as": "even", "head": "Events", "note": "College stages, bands, festivals, and one night on the court.", "photos": ["dsc-0916"]},
-        {"as": "even", "photos": ["exex-331", "dsc-1879"]},
+        {"as": "even", "photos": ["exex-067", "dsc-1879"]},
         {"as": "even", "photos": ["dsc-0764", "exex-392"]},
         {"as": "even", "photos": ["exex-373", "dsc-5835"]},
         {"as": "lead", "flip": true, "photos": ["fbk-108"]},
@@ -152,7 +144,6 @@
     "dsc-0764": {"line": "The trombone got the focus. Everyone else had to share what was left.", "alt": "A trombone bell in close-up among brass players in white uniforms."},
     "dsc-1033": {"line": "Clarinet and flute, eyes on the page.", "alt": "Clarinet and flute players in white uniforms reading sheet music."},
     "dsc-4551": {"line": "A crown, a peacock feather and a very serious face.", "alt": "Children in festival costume and flower garlands watching a performance, one wearing a crown."},
-    "exex-331": {"line": "Reaching for something above the frame.", "alt": "A woman in a red dress dancing on stage with one arm raised."},
     "dsc-5835": {"line": "Ganesha, close enough to count the beads.", "alt": "Close view of a Ganesha idol's face, decorated in orange and gold."},
     "exex-067": {"line": "A dancer, a chair and a lot of dark.", "alt": "A classical dancer in mid-pose on a dark stage beside a white chair."},
     "img-0852": {"line": "The same dancer, without the colour.", "alt": "A dancer in black and white mid-gesture beside a white chair."},

@@ -26,7 +26,10 @@ const shareImage = Astro.site ? new URL("/og.jpg", Astro.site).href : undefined;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0a0b0e" />
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
-    <script is:inline>document.documentElement.classList.add("js")</script>
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      if (window.WebGL2RenderingContext && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fall");
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />

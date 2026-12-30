@@ -1172,41 +1172,6 @@
   ]
  },
  {
-  "id": "exex-331",
-  "source": "College Events/EXEX-331.jpg",
-  "folder": "College Events",
-  "w": 4016,
-  "h": 6016,
-  "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASoQABgAPu1qrU8ppiQiMAgBMB2JZACdMoAC/JaUTLvYlGgAAPewl+K/wSlOcmed/ZFnY37ZxnCeEDgPByAyCYTGwlg9LdwajjSnUbOIBzbXw0HPongiQzNj6rRJN8PBnXX/PKEZ7tIiLqErgdfYlYmECT/0x1/mP+oLfb8aOddj7tBwhIoAAA==",
-  "color": "#8f8591",
-  "variants": [
-   {
-    "file": "exex-331-480.webp",
-    "w": 320,
-    "h": 480,
-    "bytes": 14068
-   },
-   {
-    "file": "exex-331-1000.webp",
-    "w": 668,
-    "h": 1000,
-    "bytes": 47710
-   },
-   {
-    "file": "exex-331-1800.webp",
-    "w": 1202,
-    "h": 1800,
-    "bytes": 119262
-   },
-   {
-    "file": "exex-331-2800.webp",
-    "w": 1869,
-    "h": 2800,
-    "bytes": 229366
-   }
-  ]
- },
- {
   "id": "exex-348",
   "source": "College Events/EXEX-348.jpg",
   "folder": "College Events",

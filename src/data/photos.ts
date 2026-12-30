@@ -1,5 +1,6 @@
 import generated from "./photos.generated.json";
 import catalogue from "./catalogue.json";
+import fall from "./fall.json";
 
 // Everything you'd edit by hand is in catalogue.json: section order, which photographs share a row,
 // the line under each one and its alt text. This file only joins that to the image manifest.
@@ -45,11 +46,11 @@ export const sections: Section[] = (catalogue.sections as RawSection[]).map((s) 
 });
 
 export const photos: Photo[] = [...made.values()];
-/** The opening screen, one photograph at a time. x and y say which part to keep when the screen crops it, from 0 to 1. */
-export const opening = catalogue.opening.map((o) => {
-  const p = made.get(o.id);
-  if (!p) throw new Error(`"${o.id}" is in catalogue.json's opening list but not on the page.`);
-  return { p, wide: { x: o.x, y: o.y }, tall: o.tall as { x: number; y: number; fit?: number }, from: o.from };
+/** The opening screen: each photograph sits inside the one before it. fall.json says where, see README.md. */
+export const opening = fall.map(({ id, ...place }) => {
+  const p = made.get(id);
+  if (!p) throw new Error(`"${id}" is in fall.json but not on the page.`);
+  return { p, ...place };
 });
 
 const unused = generated.filter((g) => !made.has(g.id)).map((g) => g.id);

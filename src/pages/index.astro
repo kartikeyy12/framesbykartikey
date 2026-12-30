@@ -12,9 +12,11 @@ const RECALL = "sunset-shoreline-silhouettes"; // the photograph described in wo
 const best = sections[0];
 const rest = sections.slice(1);
 
-// The opening screen: one photograph at a time, in the order of catalogue.json's "opening" list.
+// The opening screen: a fall through eleven photographs, each inside the one before it (src/data/fall.json).
 const frames = opening.map(({ p, ...rest }) => ({ id: p.id, w: p.w, h: p.h, line: p.line, href: url(largest(p)), files: p.variants.map((v) => [url(v), v.w]), ...rest }));
 const hello = opening[0];
+const place = (v: number | number[] | undefined) => (Array.isArray(v) ? v : [0.5, 0.5]).map((n) => `${n * 100}%`);
+const [hx, hy] = place(hello.wide), [htx, hty] = place(hello.tall);
 
 // The strip that joins the best work to everything else, built by scripts/derive.mjs from catalogue.json's "horizon" list.
 const strip = {
@@ -58,13 +60,13 @@ const bestSizes = (row: Row, p: Photo) =>
       <div id="open">
         <img
           src={url(atLeast(hello.p, 900))} srcset={srcset(hello.p)} sizes="100vw" width={hello.p.w} height={hello.p.h} alt="" fetchpriority="high"
-          style={`--x:${hello.wide.x * 100}%;--y:${hello.wide.y * 100}%;--tx:${hello.tall.x * 100}%;--ty:${hello.tall.y * 100}%`}
+          style={`--x:${hx};--y:${hy};--tx:${htx};--ty:${hty}`}
         />
         <canvas aria-hidden="true"></canvas>
         <div class="open-text">
           <h1>Kartikey Tiwari</h1>
           <div class="open-side">
-            <p id="hint"><span class="for-mouse">Move across the picture.</span><span class="for-touch">Slide a finger across the picture.</span></p>
+            <p id="hint"><span class="for-mouse">Scroll or hold to fall in.</span><span class="for-touch">Swipe or hold to fall in.</span></p>
             <p><a id="now" href={frames[0].href} data-id={frames[0].id} aria-haspopup="dialog">{frames[0].line}</a></p>
             <p class="open-links"><button type="button" id="next" hidden>Next</button><button type="button" id="drift" hidden>Pause</button></p>
           </div>

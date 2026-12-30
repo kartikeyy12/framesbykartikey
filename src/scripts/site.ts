@@ -8,6 +8,7 @@ const links = [...document.querySelectorAll<HTMLAnchorElement>(".scrub a")];
 const scrub = document.querySelector<HTMLElement>(".scrub")!;
 const theme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
 const opening = document.querySelector<HTMLElement>(".open")!;
+const stage = document.querySelector<HTMLElement>("#open")!;
 
 /* ── Colour of the page ──
    Each part has its own tone (see global.css). Where two parts meet, the background is mixed from both by how far you
@@ -57,7 +58,8 @@ const paint = () => {
     theme?.setAttribute("content", colour);
   }
   // the opening photograph stays behind for a moment while the page moves over it, and the name dissolves
-  if (scrollY < vh * 1.1) opening.style.setProperty("--gone", Math.min(1, Math.max(0, scrollY / vh)).toFixed(4));
+  const past = scrollY - (opening.offsetHeight - stage.offsetHeight);
+  if (past < vh * 1.1) opening.style.setProperty("--gone", Math.min(1, Math.max(0, past / vh)).toFixed(4));
   for (const l of links) l.toggleAttribute("aria-current", l.dataset.for === here.id);
 };
 

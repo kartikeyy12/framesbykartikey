@@ -65,15 +65,24 @@ html[data-over] .scrub { opacity: 0; visibility: hidden; }
 .scrub a:hover span, .scrub a:focus-visible span { opacity: 1; }
 .scrub i { position: absolute; left: calc(var(--at, 0) * 100%); top: 8px; bottom: 8px; width: 4px; margin-left: -2px; background: var(--ink); outline: 2px solid var(--bg); pointer-events: none; transition: left 0.25s ease; }
 
-/* opening screen: one photograph, a name, and a line about it */
-.open { margin-top: calc(-1 * var(--head) - env(safe-area-inset-top, 0px)); position: relative; overflow: hidden; background: #0a0b0e; }
-#open { position: relative; height: 100vh; height: 100svh; min-height: 320px; color: #fff; transform: translateY(calc(var(--gone, 0) * 32%)); touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
-#open > img, #open > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* opening screen: a fall from one photograph into the next, a name, and a line about the one you are in.
+   With WebGL it stays in place for a few screens of scrolling (--fall), and the scrolling drives it: see opening.ts. */
+.open { --fall: 450vh; margin-top: calc(-1 * var(--head) - env(safe-area-inset-top, 0px)); position: relative; overflow: hidden; overflow: clip; background: #0a0b0e; }
+#open { position: relative; height: 100vh; height: 100svh; min-height: 320px; color: #fff; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.fall .open { height: calc(100vh + var(--fall)); }
+.fall #open { position: sticky; top: 0; }
+@supports (height: 1lvh) { /* as tall as the screen gets once a phone's address bar has gone, with the words kept above it */
+  .fall .open { height: calc(100lvh + var(--fall)); }
+  .fall #open { height: 100lvh; }
+  .fall .open-text { bottom: calc(100lvh - 100svh); }
+}
+#open > img, #open > canvas { position: absolute; inset: 0; width: 100%; height: 100%; translate: 0 calc(var(--gone, 0) * 26%); }
 #open > img { object-fit: cover; object-position: var(--x) var(--y); transition: opacity 1.8s ease; -webkit-user-drag: none; }
-#open > img.late, .js #open:not(.plain) > img { opacity: 0; }
-#open > canvas { display: none; }
-.ink #open > canvas { display: block; }
-#open::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: #0a0b0e; opacity: calc(var(--gone, 0) * 0.9); }
+.fall #open > img { transform: scale(1.045); }
+#open > img.late { opacity: 0; }
+#open > canvas { display: none; pointer-events: none; }
+.fall #open > canvas { display: block; }
+#open::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: #0a0b0e; opacity: calc(var(--gone, 0) * 0.85); }
 #open.plain > .open-text, html:not(.js) .open-text { background: linear-gradient(rgb(10 11 14 / 0), rgb(10 11 14 / 0.6)); padding-top: 120px; }
 .open-text { position: absolute; z-index: 1; inset: auto 0 0; padding: 0 var(--pad) calc(clamp(20px, 2.6vw, 38px) + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 40px; pointer-events: none; opacity: calc(1 - var(--gone, 0) * 2.2); }
 .open-text a, .open-text button { pointer-events: auto; }
@@ -89,6 +98,7 @@ html:not(.js) #hint, .for-touch { display: none; }
 #now.turning { opacity: 0; }
 #now:hover { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 .open-links { display: flex; gap: 20px; margin-bottom: -12px; }
+.js .open-links { min-height: 44px; }
 .open-links button { font: inherit; line-height: 1; border: 0; min-height: 44px; padding: 0; color: rgb(255 255 255 / 0.82); }
 .open-links button:hover { background: none; color: #fff; text-decoration: underline; text-underline-offset: 0.3em; }
 
@@ -213,6 +223,7 @@ button:hover { background: #f1f0ee; color: #000; }
 .v-btns button { padding-inline: 16px; min-height: 44px; }
 
 @media (max-aspect-ratio: 1/1) { /* phones and tablets held upright */
+  .open { --fall: 400vh; }
   #open > img { object-position: var(--tx) var(--ty); }
   .open-text { flex-direction: column; align-items: flex-start; }
   .open-side { justify-items: start; align-content: end; text-align: left; min-height: 6.2rem; }
