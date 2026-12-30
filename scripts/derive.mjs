@@ -1,7 +1,6 @@
 // Builds the composite images from public/photos. Run after changing src/data/catalogue.json: npm run derive
 //   public/horizon/        the opening screen: the photographs in catalogue.json's "horizon" list, scaled so their
 //                          horizons share one line, dissolved into each other and cut into tiles that loop
-//   public/sky/            four skies and a field of stars cut from the photographs, for the water on the opening screen
 //   public/bar.png         every photograph as one colour (header)
 //   public/moons/<id>.webp each moon cropped so every disc has the same diameter
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
@@ -100,25 +99,6 @@ await writeFile(path.join(ROOT, "src/data/horizon.generated.json"), JSON.stringi
   }),
 }, null, 1) + "\n");
 console.log(`horizon: ${n} photographs, ${W}x${H}`);
-
-/* ── Skies ──────────────────────────────────────────────────────────────────────
-   Each is the part of a photograph above its horizon, so the bottom edge of the picture meets the water.
-   still.webp in the same folder is a screenshot of the finished scene, shown where WebGL isn't available. */
-await mkdir(path.join(ROOT, "public/sky"), { recursive: true });
-const SKIES = [ // photograph, top and bottom of the crop as shares of its height, softening
-  ["img-3982", 0, 0.728, 0.6], ["img-2426", 0.3, 0.885, 1.2], ["img-3880", 0.42, 0.775, 48], ["img-3082", 0, 0.688, 3],
-];
-for (const [i, [id, a, b, soft]] of SKIES.entries()) {
-  const v = byId.get(id).variants.at(-1);
-  await sharp(file(v)).extract({ left: 0, top: Math.round(a * v.h), width: v.w, height: Math.round((b - a) * v.h) })
-    .resize(1600, 760, { fit: "fill", kernel: "lanczos3" }).median(9).blur(soft).webp({ quality: 86, effort: 5, smartSubsample: true })
-    .toFile(path.join(ROOT, `public/sky/${i}.webp`));
-}
-{
-  const v = byId.get("img-8729").variants.at(-1);
-  await sharp(file(v)).extract({ left: Math.round(v.w * 0.36), top: Math.round(v.h * 0.12), width: Math.round(v.w * 0.62), height: Math.round(v.h * 0.3) })
-    .greyscale().linear(1.5, -40).resize(1400, 860, { fit: "cover" }).webp({ quality: 80 }).toFile(path.join(ROOT, "public/sky/stars.webp"));
-}
 
 /* ── Header bar ─────────────────────────────────────────────────────────────── */
 const colours = [];

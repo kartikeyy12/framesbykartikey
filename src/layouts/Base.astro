@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import font from "@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2?url";
 interface Props { title: string; description: string; noindex?: boolean; tone?: string; over?: boolean }
 const { title, description, noindex = false, tone = "best", over = false } = Astro.props;
 const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -21,9 +22,11 @@ const shareImage = Astro.site ? new URL("/og.jpg", Astro.site).href : undefined;
     {shareImage && <meta property="og:image" content={shareImage} />}
     {shareImage && <meta property="og:image:width" content="1200" />}
     {shareImage && <meta property="og:image:height" content="630" />}
-    {shareImage && <meta property="og:image:alt" content="Photographs sailing on small boats at sunset. The nearest carry a man leading a bull along a beach and a red and white lighthouse." />}
+    {shareImage && <meta property="og:image:alt" content="A bull led along a beach by a man on a rope, with a child between them, all in silhouette against an orange sunset." />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0a0b0e" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add("js")</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />

@@ -1,9 +1,9 @@
-import "./water";
+import "./opening";
 import "./horizon";
 import "./viewer";
+import "./scroll";
 
 const root = document.documentElement;
-const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const links = [...document.querySelectorAll<HTMLAnchorElement>(".scrub a")];
 const scrub = document.querySelector<HTMLElement>(".scrub")!;
 const theme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
@@ -16,6 +16,7 @@ type Lab = [number, number, number];
 const parts = [...document.querySelectorAll<HTMLElement>("section[data-tone], footer[data-tone]")];
 const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 const toLab = (hex: string): Lab => {
+  if (hex.length === 4) hex = hex.replace(/[0-9a-f]/gi, "$&$&"); // the build shortens #000000 to #000
   const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
   const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
@@ -40,7 +41,7 @@ const paint = () => {
   const vh = innerHeight;
   let from = 0, t = 0;
   for (let i = 1; i < parts.length; i++) {
-    const k = (vh - (tops[i] - scrollY)) / (vh * 0.42); // begins as the next part comes into view, done by 58% of the way up
+    const k = (vh - (tops[i] - scrollY)) / (vh * 0.5); // begins as the next part comes into view, done when it is halfway up
     if (k <= 0) break;
     if (k >= 1) { from = i; t = 0; } else { t = k; break; }
   }
@@ -55,13 +56,12 @@ const paint = () => {
     root.dataset.tone = here.dataset.tone!;
     theme?.setAttribute("content", colour);
   }
-  // the name dissolves as the water leaves, so it never meets the menu
-  const left = (scrollY - (opening.offsetHeight - vh)) / vh;
-  if (left < 1.1) opening.style.setProperty("--gone", Math.min(1, Math.max(0, left - 0.12) / 0.42).toFixed(3));
+  // the opening photograph stays behind for a moment while the page moves over it, and the name dissolves
+  if (scrollY < vh * 1.1) opening.style.setProperty("--gone", Math.min(1, Math.max(0, scrollY / vh)).toFixed(4));
   for (const l of links) l.toggleAttribute("aria-current", l.dataset.for === here.id);
 };
 
-/* ── Header ── clear over the water, solid after it; the bar of colours follows the photograph nearest the middle */
+/* ── Header ── clear over the opening photograph, solid after it; the bar of colours follows the photograph nearest the middle */
 new IntersectionObserver(([e]) => root.toggleAttribute("data-over", e.isIntersecting), { rootMargin: "-90px 0px 0px 0px" }).observe(opening);
 const marks = [...document.querySelectorAll<HTMLElement>("a[data-photo]")];
 const total = Number(getComputedStyle(scrub).getPropertyValue("--total")) || new Set(marks.map((m) => m.dataset.photo)).size;
@@ -83,11 +83,28 @@ addEventListener("scroll", onScroll, { passive: true });
 new ResizeObserver(() => { measure(); onScroll(); }).observe(document.body);
 measure(); paint(); follow();
 
-/* ── Photographs settle into place the first time they are seen ── */
-if (!reduce.matches) {
-  root.classList.add("arrivals");
-  const seen = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
-  }, { rootMargin: "0px 0px -9% 0px", threshold: 0.02 });
-  document.querySelectorAll("figure, .head, .sub, .moons li").forEach((el) => seen.observe(el));
-}
+/* ── Photographs come into focus ──
+   Each one starts loading two screens before it is needed. Its own blurred colours are already in place when it enters
+   the screen, and the sharp picture fades in over them once it has been decoded, so nothing appears out of nowhere. */
+const pictures = new Map<Element, Promise<void>>();
+const fetchAhead = (el: Element) => {
+  let p = pictures.get(el);
+  if (!p) {
+    const im = el.querySelector("img");
+    if (!im) p = Promise.resolve();
+    else {
+      im.loading = "eager";
+      p = (im.complete ? Promise.resolve() : new Promise<void>((done) => { im.onload = im.onerror = () => done(); })).then(() => im.decode()).catch(() => {});
+    }
+    pictures.set(el, p);
+  }
+  return p;
+};
+const arrivals = document.querySelectorAll("figure, .head, .sub, .moons li, .recall, .bio, .about h2, .contact");
+const watch = (margin: string, threshold: number, then: (el: Element) => void) => {
+  const o = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { o.unobserve(e.target); then(e.target); } }, { rootMargin: margin, threshold });
+  arrivals.forEach((el) => o.observe(el));
+};
+watch("200% 0px 200% 0px", 0, fetchAhead);
+watch("40% 0px 60% 0px", 0, (el) => el.classList.add("near"));
+watch("0px 0px -6% 0px", 0, (el) => { fetchAhead(el).then(() => el.classList.add("in")); });

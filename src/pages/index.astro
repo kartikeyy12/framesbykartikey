@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
 import Frame from "../components/Frame.astro";
 import horizon from "../data/horizon.generated.json";
-import { atLeast, largest, photos, sections, srcset, url, water, type Photo, type Row } from "../data/photos";
+import { atLeast, largest, opening, photos, sections, srcset, url, type Photo, type Row } from "../data/photos";
 
 const EMAIL = "kartikey120207@gmail.com";
 const INSTAGRAM = "https://www.instagram.com/framesbykartikey/";
@@ -12,8 +12,9 @@ const RECALL = "sunset-shoreline-silhouettes"; // the photograph described in wo
 const best = sections[0];
 const rest = sections.slice(1);
 
-// The opening screen: photographs standing on water, in catalogue.json's "water" order.
-const floating = water.map((p) => ({ id: p.id, ar: +p.ar.toFixed(4), line: p.line, href: url(largest(p)), small: url(p.variants[0]), src: url(atLeast(p, 720)), color: p.color }));
+// The opening screen: one photograph at a time, in the order of catalogue.json's "opening" list.
+const frames = opening.map(({ p, ...rest }) => ({ id: p.id, w: p.w, h: p.h, line: p.line, href: url(largest(p)), files: p.variants.map((v) => [url(v), v.w]), ...rest }));
+const hello = opening[0];
 
 // The strip that joins the best work to everything else, built by scripts/derive.mjs from catalogue.json's "horizon" list.
 const strip = {
@@ -54,15 +55,18 @@ const bestSizes = (row: Row, p: Photo) =>
 
   <main id="top">
     <section class="open" data-tone="best" aria-label="Opening">
-      <div id="water">
+      <div id="open">
+        <img
+          src={url(atLeast(hello.p, 900))} srcset={srcset(hello.p)} sizes="100vw" width={hello.p.w} height={hello.p.h} alt="" fetchpriority="high"
+          style={`--x:${hello.wide.x * 100}%;--y:${hello.wide.y * 100}%;--tx:${hello.tall.x * 100}%;--ty:${hello.tall.y * 100}%`}
+        />
         <canvas aria-hidden="true"></canvas>
-        <noscript><style is:inline>.open { height: auto !important; } #water { background: url(/sky/still.webp) 50% 50% / cover !important; }</style></noscript>
         <div class="open-text">
-          <p id="hint" data-mouse="Hold or scroll to sail. Move left or right to steer." data-touch="Hold or scroll to sail. Slide left or right to steer." data-home="You crossed the whole sea. This is where you started."></p>
           <h1>Kartikey Tiwari</h1>
           <div class="open-side">
-            <p><a id="now" href={floating[0].href} data-id={floating[0].id} aria-haspopup="dialog">{floating[0].line}</a></p>
-            <p class="open-links"><a href="#best">Best work</a> <a href="#everything">Everything else</a> <button type="button" id="drift" hidden>Pause</button></p>
+            <p id="hint"><span class="for-mouse">Move across the picture.</span><span class="for-touch">Slide a finger across the picture.</span></p>
+            <p><a id="now" href={frames[0].href} data-id={frames[0].id} aria-haspopup="dialog">{frames[0].line}</a></p>
+            <p class="open-links"><button type="button" id="next" hidden>Next</button><button type="button" id="drift" hidden>Pause</button></p>
           </div>
         </div>
       </div>
@@ -177,7 +181,7 @@ const bestSizes = (row: Row, p: Photo) =>
     </div>
   </dialog>
 
-  <script type="application/json" id="water-data" set:html={JSON.stringify(floating)} />
+  <script type="application/json" id="open-data" set:html={JSON.stringify(frames)} />
   <script type="application/json" id="horizon-data" set:html={JSON.stringify(strip)} />
   <script>
     import "../scripts/site";

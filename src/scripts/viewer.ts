@@ -18,7 +18,7 @@ const load = (i: number) => {
   const a = list[idx];
   img.style.setProperty("--ar", a.dataset.ar!);
   img.style.setProperty("--nw", a.dataset.nw!);
-  img.style.backgroundImage = a.querySelector("img")!.style.backgroundImage;
+  img.style.backgroundImage = a.style.getPropertyValue("--lq");
   img.sizes = "100vw";
   img.srcset = a.dataset.srcset!;
   img.alt = a.dataset.alt!;

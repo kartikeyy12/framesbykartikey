@@ -45,7 +45,12 @@ export const sections: Section[] = (catalogue.sections as RawSection[]).map((s) 
 });
 
 export const photos: Photo[] = [...made.values()];
-export const water: Photo[] = catalogue.water.map((id) => made.get(id) ?? photo(id, "best"));
+/** The opening screen, one photograph at a time. x and y say which part to keep when the screen crops it, from 0 to 1. */
+export const opening = catalogue.opening.map((o) => {
+  const p = made.get(o.id);
+  if (!p) throw new Error(`"${o.id}" is in catalogue.json's opening list but not on the page.`);
+  return { p, wide: { x: o.x, y: o.y }, tall: o.tall as { x: number; y: number; fit?: number }, from: o.from };
+});
 
 const unused = generated.filter((g) => !made.has(g.id)).map((g) => g.id);
 if (unused.length) throw new Error(`These photographs have web versions but no place in catalogue.json: ${unused.join(", ")}`);

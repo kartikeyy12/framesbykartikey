@@ -34,6 +34,7 @@ if (box && source) {
       const off = mod(t.x + t.w / 2 - centre + LOOP / 2, LOOP) - LOOP / 2 - t.w / 2;
       const near = close && off < span / 2 + 1.2 && off + t.w > -span / 2 - 1.2;
       if (near && im.dataset.src) { // load a tile a little before it is needed
+        im.onload = () => im.classList.add("in");
         im.srcset = im.dataset.srcset!;
         im.src = im.dataset.src;
         delete im.dataset.src;

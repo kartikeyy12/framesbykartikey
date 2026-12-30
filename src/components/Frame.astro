@@ -8,12 +8,11 @@ const { p, sizes, more, class: extra, anchor = true } = Astro.props;
   <a
     id={anchor ? `p-${p.id}` : undefined} href={url(largest(p))} data-photo={p.id} data-n={p.n}
     data-srcset={srcset(p)} data-nw={largest(p).w} data-ar={p.ar.toFixed(4)} data-alt={p.alt} data-line={p.line}
-    aria-haspopup="dialog" style={`background-color:${p.color}`}
+    aria-haspopup="dialog" style={`background-color:${p.color};--lq:url(${p.lqip})`}
   >
     <img
       src={url(atLeast(p, 700))} srcset={srcset(p)} sizes={sizes}
       width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async"
-      style={`background-image:url(${p.lqip})`}
     />
   </a>
   <figcaption>{p.line}{more && <span>{more}</span>}</figcaption>
