@@ -65,13 +65,17 @@ html[data-over] .scrub { opacity: 0; visibility: hidden; }
 .scrub i { position: absolute; left: calc(var(--at, 0) * 100%); top: 8px; bottom: 8px; width: 4px; margin-left: -2px; background: var(--ink); outline: 2px solid var(--bg); pointer-events: none; transition: left 0.25s ease; }
 
 /* opening screen */
-.open { margin-top: calc(-1 * var(--head) - env(safe-area-inset-top, 0px)); }
-#water { position: relative; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; color: #fff; background: #0a0b0e; }
-#water.flat { background: #0a0b0e url(/sky/still.webp) 50% 50% / cover; }
+.open { margin-top: calc(-1 * var(--head) - env(safe-area-inset-top, 0px)); height: 250vh; height: 250svh; } /* the extra height is the stretch you sail by scrolling */
+.open.flat { height: auto; }
+#water { position: sticky; top: 0; -webkit-touch-callout: none; height: 100vh; height: 100svh; min-height: 460px; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; color: #fff; background: #0a0b0e; }
+.flat #water { background: #0a0b0e url(/sky/still.webp) 50% 50% / cover; }
 #water canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
 #water.on canvas { opacity: 1; }
 #water::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; pointer-events: none; background: linear-gradient(rgb(10 11 14 / 0), rgb(10 11 14 / 0.5) 48%, rgb(10 11 14 / 0.86) 78%, #0a0b0e); }
 #water.on-photo { cursor: pointer; }
+#water.sailing { cursor: grabbing; }
+#hint { position: absolute; z-index: 1; left: 50%; bottom: calc(100% + 14px); translate: -50% 8px; margin: 0; padding: 9px 18px 7px; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.3; text-align: center; text-wrap: balance; width: max-content; max-width: calc(100vw - 2 * var(--pad)); background: rgb(8 10 16 / 0.62); border-radius: 3px; pointer-events: none; opacity: 0; transition: opacity 0.7s ease, translate 0.9s var(--settle); }
+#hint.in { opacity: 1; translate: -50% 0; }
 .open-text { position: absolute; z-index: 1; inset: auto 0 0; padding: 0 var(--pad) calc(clamp(18px, 2.4vw, 34px) + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 40px; pointer-events: none; opacity: calc(1 - var(--gone, 0)); transform: translateY(calc(var(--gone, 0) * -46px)); text-shadow: 0 0 28px rgb(5 7 12 / 0.55); }
 .open-text a, .open-text button { pointer-events: auto; }
 .open-text h1 { flex: none; font-weight: 700; font-stretch: 125%; font-size: clamp(2.6rem, 6.4vw, 6.6rem); line-height: 0.86; letter-spacing: -0.04em; margin-left: -0.03em; }
@@ -197,6 +201,8 @@ button:hover { background: #f1f0ee; color: #000; }
   .open-side { justify-items: start; text-align: left; }
   .open-links { justify-content: flex-start; }
   .open-side { width: 100%; }
+  #hint { position: static; order: -1; translate: 0 8px; text-align: left; }
+  #hint.in { translate: 0 0; }
   .open-side p:first-child { min-height: 2.5em; font-size: 1.1rem; }
   .head { grid-template-columns: minmax(0, 1fr); }
   .bio { grid-template-columns: minmax(0, 1fr); }
@@ -241,6 +247,7 @@ button:hover { background: #f1f0ee; color: #000; }
 @media (max-height: 520px) { .open-text h1 { font-size: 2.6rem; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .open { height: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 .insta { grid-column: 1 / -1; }

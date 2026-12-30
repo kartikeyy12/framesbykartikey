@@ -56,7 +56,8 @@ const paint = () => {
     theme?.setAttribute("content", colour);
   }
   // the name dissolves as the water leaves, so it never meets the menu
-  if (scrollY < vh * 1.1) opening.style.setProperty("--gone", Math.min(1, Math.max(0, scrollY / vh - 0.12) / 0.42).toFixed(3));
+  const left = (scrollY - (opening.offsetHeight - vh)) / vh;
+  if (left < 1.1) opening.style.setProperty("--gone", Math.min(1, Math.max(0, left - 0.12) / 0.42).toFixed(3));
   for (const l of links) l.toggleAttribute("aria-current", l.dataset.for === here.id);
 };
 

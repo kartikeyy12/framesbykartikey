@@ -1,670 +1,207 @@
 {
- "water": [
-  "sunset-shoreline-silhouettes",
-  "exex-390",
-  "img-2723",
-  "dsc-1879",
-  "img-2889",
-  "hrs01542",
-  "plane-wing",
-  "dsc-5835",
-  "img-4252",
-  "exex-331",
-  "img-1122",
-  "exex-373",
-  "fbk-108",
-  "exex-12"
- ],
- "horizon": [
-  {
-   "id": "img-1630",
-   "y": 0.635,
-   "blend": 0.24
-  },
-  {
-   "id": "img-3974",
-   "y": 0.632,
-   "blend": 0.22
-  },
-  {
-   "id": "img-8093",
-   "y": 0.602,
-   "blend": 0.1
-  },
-  {
-   "id": "img-2723",
-   "y": 0.588,
-   "blend": 0.24
-  },
-  {
-   "id": "img-2889",
-   "y": 0.568,
-   "blend": 0.2
-  },
-  {
-   "id": "sunset-shoreline-silhouettes",
-   "y": 0.722,
-   "blend": 0.08,
-   "foot": 0.3
-  },
-  {
-   "id": "plane-wing",
-   "y": 0.672,
-   "blend": 0.2
-  },
-  {
-   "id": "img-3880",
-   "y": 0.79,
-   "blend": 0.2
-  },
-  {
-   "id": "img-9413",
-   "y": 0.712,
-   "blend": 0.2
-  },
-  {
-   "id": "img-3082",
-   "y": 0.7,
-   "blend": 0.26
-  }
- ],
- "sections": [
-  {
-   "id": "best",
-   "title": "Best work",
-   "intro": "The ones I’d show you first.",
-   "rows": [
+  "water": [
+    "sunset-shoreline-silhouettes", "exex-390", "hrs01542", "img-2657", "img-2723", "img-2889",
+    "plane-wing", "img-4252", "exex-389", "img-3982", "img-8093", "img-3974",
+    "img-2426", "img-3892", "img-4310", "img-1961", "img-1968", "img-3463",
+    "img-1122", "img-4385", "img-1124", "img-9685", "img-4527", "dsc-4825",
+    "file-000000003e688211b1d3e5cf64c42067", "img-5681", "img-3880", "img-3824", "img-3151", "img-3782",
+    "img-2136", "img-1935", "exex-331", "dsc-0916", "dsc-1879", "dsc-5835",
+    "dsc-0764", "exex-373", "exex-392", "dsc-4625", "exex-067", "dsc-4551",
+    "dsc-3484", "eex-9621", "exex-348", "exex-184", "dsc-4117", "exex-423",
+    "eex-9674", "exex-106", "dsc-5868", "dsc-2106", "eex-9348", "img-0860",
+    "exex-201", "dsc-4130", "eex-9632", "dsc-1033", "img-0852", "exex-134",
+    "exex-441", "eex-9667", "dsc-2948", "dsc-3218", "fbk-108", "exex-12",
+    "img-8729", "img-2482", "exex-10", "dsc-7222", "img-3082", "img-2643",
+    "img-2353", "exex-1", "img-2051", "img-5629"
+  ],
+  "horizon": [
+    {"id": "img-1630", "y": 0.635, "blend": 0.24},
+    {"id": "img-3974", "y": 0.632, "blend": 0.22},
+    {"id": "img-8093", "y": 0.602, "blend": 0.1},
+    {"id": "img-2723", "y": 0.588, "blend": 0.24},
+    {"id": "img-2889", "y": 0.568, "blend": 0.2},
+    {"id": "sunset-shoreline-silhouettes", "y": 0.722, "blend": 0.08, "foot": 0.3},
+    {"id": "plane-wing", "y": 0.672, "blend": 0.2},
+    {"id": "img-3880", "y": 0.79, "blend": 0.2},
+    {"id": "img-9413", "y": 0.712, "blend": 0.2},
+    {"id": "img-3082", "y": 0.7, "blend": 0.26}
+  ],
+  "sections": [
     {
-     "as": "lead",
-     "photos": [
-      "hrs01542"
-     ]
+      "id": "best",
+      "title": "Best work",
+      "intro": "The ones I’d show you first.",
+      "rows": [
+        {"as": "lead", "photos": ["hrs01542"]},
+        {"as": "offset", "photos": ["img-2657", "exex-390"]},
+        {"as": "spot", "photos": ["sunset-shoreline-silhouettes"], "more": "Nobody here is watching the sunset. The man is watching his step, the child is watching the man, and the bull just wants to get home."},
+        {"as": "drop", "photos": ["img-2889", "plane-wing"]},
+        {"as": "even", "photos": ["img-4252", "exex-389"]},
+        {"as": "even", "head": "Events", "note": "College stages, bands, festivals, and one night on the court.", "photos": ["dsc-0916"]},
+        {"as": "even", "photos": ["exex-331", "dsc-1879"]},
+        {"as": "even", "photos": ["dsc-0764", "exex-392"]},
+        {"as": "even", "photos": ["exex-373", "dsc-5835"]},
+        {"as": "lead", "flip": true, "photos": ["fbk-108"]},
+        {"as": "even", "photos": ["img-1122"]},
+        {"as": "sky", "photos": ["img-2482", "dsc-7222"]}
+      ]
     },
     {
-     "as": "offset",
-     "photos": [
-      "img-2657",
-      "exex-390"
-     ]
+      "id": "daylight",
+      "title": "Daylight",
+      "intro": "A crow, a sleeping dog and the same chimney twice.",
+      "rows": [
+        {"solo": "img-4385"},
+        ["img-9685", "file-000000003e688211b1d3e5cf64c42067"],
+        ["img-1124"],
+        ["img-4527", "img-1965"],
+        ["img-1630", "dsc-4825"]
+      ]
     },
     {
-     "as": "spot",
-     "photos": [
-      "sunset-shoreline-silhouettes"
-     ],
-     "more": "Nobody here is watching the sunset. The man is watching his step, the child is watching the man, and the bull just wants to get home."
+      "id": "last-light",
+      "title": "Last light",
+      "intro": "The sun low, or only just gone. Most of these are over water.",
+      "rows": [
+        {"solo": "img-2426"},
+        ["img-3982"],
+        ["img-8093", "img-4310", "img-3974"],
+        {"solo": "img-2723", "more": "They were probably asleep with the blind down, while the rest of us stood on a hill admiring their handwriting."},
+        ["img-1961", "img-3892"],
+        ["img-3463", "img-1968"]
+      ]
     },
     {
-     "as": "drop",
-     "photos": [
-      "img-2889",
-      "plane-wing"
-     ]
+      "id": "after-sunset",
+      "title": "After sunset",
+      "intro": "Thin moons, mostly, and the colour that stays up for a while.",
+      "rows": [
+        ["img-3824", "img-3880", "img-3782"],
+        {"solo": "img-5681", "more": "From where I was, they were about as tall as a thumbnail. I hope they were saying something good."},
+        ["img-2136", "img-1935", "img-3151"]
+      ]
     },
     {
-     "as": "even",
-     "photos": [
-      "img-4252",
-      "exex-389"
-     ]
+      "id": "stage",
+      "title": "Under the lights",
+      "intro": "College events, and the people on both sides of the stage. The Exposure Explorers mark on some of these belongs to our photography club.",
+      "rows": [
+        ["dsc-4625", "dsc-3484"],
+        ["exex-067", "img-0852"],
+        ["dsc-4551"],
+        ["dsc-5868", "eex-9674"],
+        ["dsc-4117", "eex-9348"],
+        ["exex-348", "dsc-2106"],
+        ["dsc-4130", "exex-184"],
+        ["img-0860", "exex-134"],
+        ["exex-423"],
+        ["exex-106", "exex-201"],
+        ["eex-9621", "dsc-1033"],
+        ["eex-9667", "dsc-2948"],
+        ["eex-9632", "exex-441"],
+        ["exex-189", "dsc-3218"]
+      ]
     },
     {
-     "as": "even",
-     "head": "Events",
-     "note": "College stages, bands and festivals.",
-     "photos": [
-      "dsc-0916"
-     ]
+      "id": "dark",
+      "title": "Dark",
+      "intro": "Stars, a city from above, and one stripe of light on a staircase.",
+      "rows": [
+        {"solo": "img-9413", "more": "I didn’t call out. Some people look most like themselves when they’ve forgotten you’re there."},
+        ["img-2353", "img-3082"],
+        ["exex-10", "img-8729"]
+      ]
     },
     {
-     "as": "even",
-     "photos": [
-      "exex-331",
-      "dsc-1879"
-     ]
-    },
-    {
-     "as": "even",
-     "photos": [
-      "dsc-0764",
-      "exex-373",
-      "dsc-5835"
-     ]
-    },
-    {
-     "as": "lead",
-     "flip": true,
-     "photos": [
-      "fbk-108"
-     ]
-    },
-    {
-     "as": "even",
-     "photos": [
-      "img-1122"
-     ]
-    },
-    {
-     "as": "sky",
-     "photos": [
-      "img-2482",
-      "dsc-7222"
-     ]
+      "id": "moon",
+      "title": "The moon",
+      "intro": "The same moon, ten times.",
+      "moons": ["img-2482", "img-2643", "dsc-7222", "exex-1", "exex-12", "img-2051", "img-5629", "img-4468", "exex-095", "img-5631"]
     }
-   ]
-  },
-  {
-   "id": "daylight",
-   "title": "Daylight",
-   "intro": "A crow, a sleeping dog and the same chimney twice.",
-   "rows": [
-    {
-     "solo": "img-4385"
-    },
-    [
-     "img-9685",
-     "file-000000003e688211b1d3e5cf64c42067"
-    ],
-    [
-     "img-1124"
-    ],
-    [
-     "img-4527",
-     "img-0559",
-     "img-1965"
-    ],
-    [
-     "img-1630",
-     "dsc-4825"
-    ]
-   ]
-  },
-  {
-   "id": "last-light",
-   "title": "Last light",
-   "intro": "The sun low, or only just gone. Most of these are over water.",
-   "rows": [
-    {
-     "solo": "img-2426"
-    },
-    [
-     "img-3982"
-    ],
-    [
-     "img-8093",
-     "img-4310",
-     "img-3974"
-    ],
-    {
-     "solo": "img-2723",
-     "more": "They were probably asleep with the blind down, while the rest of us stood on a hill admiring their handwriting."
-    },
-    [
-     "img-1961",
-     "img-3892"
-    ],
-    [
-     "img-3463",
-     "img-1968"
-    ]
-   ]
-  },
-  {
-   "id": "after-sunset",
-   "title": "After sunset",
-   "intro": "Thin moons, mostly, and the colour that stays up for a while.",
-   "rows": [
-    [
-     "img-3824",
-     "img-3880",
-     "img-3782"
-    ],
-    {
-     "solo": "img-5681",
-     "more": "From where I was, they were about as tall as a thumbnail. I hope they were saying something good."
-    },
-    [
-     "img-2136",
-     "img-1935",
-     "img-3151"
-    ]
-   ]
-  },
-  {
-   "id": "stage",
-   "title": "Under the lights",
-   "intro": "College events, and the people on both sides of the stage. The Exposure Explorers mark on some of these belongs to our photography club.",
-   "rows": [
-    [
-     "dsc-4625",
-     "dsc-3484"
-    ],
-    [
-     "exex-067",
-     "img-0852"
-    ],
-    [
-     "dsc-4551"
-    ],
-    [
-     "dsc-5868",
-     "eex-9674"
-    ],
-    [
-     "dsc-4117",
-     "eex-9348"
-    ],
-    [
-     "exex-348",
-     "dsc-2106"
-    ],
-    [
-     "dsc-4130",
-     "exex-184"
-    ],
-    [
-     "exex-392",
-     "img-0860"
-    ],
-    [
-     "exex-423",
-     "exex-134"
-    ],
-    [
-     "exex-106",
-     "exex-201"
-    ],
-    [
-     "eex-9621",
-     "dsc-1033"
-    ],
-    [
-     "eex-9667",
-     "dsc-2948"
-    ],
-    [
-     "eex-9632",
-     "exex-441"
-    ],
-    [
-     "exex-189",
-     "dsc-3218"
-    ]
-   ]
-  },
-  {
-   "id": "dark",
-   "title": "Dark",
-   "intro": "Stars, a city from above, and one stripe of light on a staircase.",
-   "rows": [
-    {
-     "solo": "img-9413",
-     "more": "I didn’t call out. Some people look most like themselves when they’ve forgotten you’re there."
-    },
-    [
-     "img-2353",
-     "img-3082"
-    ],
-    [
-     "exex-10",
-     "img-8729"
-    ]
-   ]
-  },
-  {
-   "id": "moon",
-   "title": "The moon",
-   "intro": "The same moon, ten times.",
-   "moons": [
-    "img-2482",
-    "img-2643",
-    "dsc-7222",
-    "exex-1",
-    "exex-12",
-    "img-2051",
-    "img-5629",
-    "img-4468",
-    "exex-095",
-    "img-5631"
-   ]
+  ],
+  "photos": {
+    "img-1630": {"line": "No sunset today. Grey sky, grey water, one very blue boat.", "alt": "A narrow boat covered in blue tarpaulin on a grey, still river, low green hills behind."},
+    "img-9685": {"line": "The dog slept through the whole thing.", "alt": "A dog asleep in dappled light under trees, beside a yellow wall."},
+    "hrs01542": {"line": "We saw each other at the same time. Betul.", "alt": "A white cow standing in dense green undergrowth."},
+    "img-2657": {"line": "An eagle over the water at Betul, seen from above for once.", "alt": "A bird of prey flying over dark water."},
+    "img-4385": {"line": "The crow gave me its good side and went back to thinking.", "alt": "A crow on a bare branch, seen against pale blue and gold cloud."},
+    "img-1965": {"line": "Look over the railing and a staircase turns into something closer to a shell.", "alt": "Looking down the middle of an eight-sided staircase that turns inward to a small dark floor."},
+    "exex-390": {"line": "Betul lighthouse. There’s a man at the railing with his back to all of us.", "alt": "A red-and-white striped lighthouse among palm fronds at dusk."},
+    "img-1124": {"line": "Frames inside a frame. New Delhi.", "alt": "Rows of framed pictures angled along a wall in warm orange light."},
+    "img-4527": {"line": "Built a ring at a time, each one a little narrower. Uttar Pradesh.", "alt": "The same brick chimney from below, dark leaves above it and a cloudy blue sky."},
+    "file-000000003e688211b1d3e5cf64c42067": {"line": "The cat made it clear whose wall this was.", "alt": "A tabby cat crouched on a stone wall beneath green leaves."},
+    "dsc-4825": {"line": "White flowers, still wet.", "alt": "White five-petalled flowers and wet green leaves."},
+    "sunset-shoreline-silhouettes": {"line": "My best click yet.", "alt": "Silhouettes of a bull and two people on a beach against an orange sunset."},
+    "img-2889": {"line": "One small boat, writing on the River Sal.", "alt": "A small boat crossing a river coloured by the sunset sky."},
+    "img-2723": {"line": "Somebody flew over and left a line pointing almost exactly at the sun.", "alt": "The sun setting over the sea beside a dark headland, a vapour trail crossing the clouds."},
+    "img-3982": {"line": "South Goa, with the sun already out of the picture.", "alt": "A yellow and pink sunset over a calm sea."},
+    "img-8093": {"line": "Somebody carried this up here and left it facing the sea.", "alt": "A white stone cross on a headland, facing a pale gold sea."},
+    "img-4310": {"line": "The wires came later. The field was here first. Uttar Pradesh.", "alt": "A yellow mustard field under a pink sky, with an electricity pylon beside the low sun."},
+    "img-2426": {"line": "The sea got one thin strip at the bottom. The sky had taken everything else.", "alt": "Pink and orange clouds over the sea at sunset."},
+    "plane-wing": {"line": "The best seat on a plane is the one where you can’t sleep.", "alt": "An aircraft wing above cloud, orange light along the horizon and deep blue above."},
+    "img-1961": {"line": "Binoculars at Betul, in case the view wasn’t close enough.", "alt": "Fixed viewing binoculars overlooking a river mouth and the sea at sunset."},
+    "img-4252": {"line": "The other half of flying, at a different window.", "alt": "The low sun seen through the tall windows of an airport terminal, a plane parked outside."},
+    "img-3892": {"line": "The sun sat in the branches for a while, like somebody had hung it there.", "alt": "A spreading tree in silhouette with the sun caught in its branches."},
+    "exex-389": {"line": "The boats at Betul, from above the palms.", "alt": "Fishing boats moored in a bay below palm trees at golden hour."},
+    "img-3974": {"line": "A quieter evening in South Goa.", "alt": "A small red sun touching a hazy horizon, dark rocks at the edge of the water."},
+    "img-3463": {"line": "I keep going back to this river. I don’t think it has noticed.", "alt": "A river under a pink and orange sky, bridge railings in the corner."},
+    "img-1968": {"line": "A gap in the wall, with a whole bay in it.", "alt": "The sun setting over a bay, seen through a dark opening."},
+    "img-3824": {"line": "A moon this thin is easy to miss.", "alt": "A thin crescent moon in a violet sky above pink cloud and a dark building."},
+    "img-3880": {"line": "Five birds and a sliver of moon over the River Sal.", "alt": "A crescent moon over a river after sunset, five birds crossing below it."},
+    "img-3782": {"line": "It turns up before the dark does and leaves early.", "alt": "A thin crescent moon in a dark violet sky framed by leaves, a lit white structure below."},
+    "img-5681": {"line": "Two people were standing at the edge of the water.", "alt": "Pink and violet clouds over a beach at night, the sand lit green, two tiny figures by the water."},
+    "img-2136": {"line": "The clouds had the whole sky. The moon had one small gap, so it used the gap.", "alt": "Heavy blue clouds over silhouetted palms at dusk."},
+    "img-1935": {"line": "On another night it got more room, and wore a ring.", "alt": "A crescent moon among purple clouds above dark trees."},
+    "img-3151": {"line": "Find the moon first, then the people.", "alt": "A thin crescent moon above a beach at dusk."},
+    "dsc-0916": {"line": "A naval band, and the one person on stage who doesn’t make a sound.", "alt": "A naval band playing on stage under the conductor's baton, flowers along the front."},
+    "dsc-4625": {"line": "One hand up, one on the hip, and the whole floor to herself.", "alt": "A girl in a green and blue checked costume in a dance pose on a wooden floor."},
+    "dsc-1879": {"line": "Dancing with steel pots overhead.", "alt": "Women in saris dancing on stage with metal pots balanced on their heads."},
+    "dsc-0764": {"line": "The trombone got the focus. Everyone else had to share what was left.", "alt": "A trombone bell in close-up among brass players in white uniforms."},
+    "dsc-1033": {"line": "Clarinet and flute, eyes on the page.", "alt": "Clarinet and flute players in white uniforms reading sheet music."},
+    "dsc-4551": {"line": "A crown, a peacock feather and a very serious face.", "alt": "Children in festival costume and flower garlands watching a performance, one wearing a crown."},
+    "exex-331": {"line": "Reaching for something above the frame.", "alt": "A woman in a red dress dancing on stage with one arm raised."},
+    "dsc-5835": {"line": "Ganesha, close enough to count the beads.", "alt": "Close view of a Ganesha idol's face, decorated in orange and gold."},
+    "exex-067": {"line": "A dancer, a chair and a lot of dark.", "alt": "A classical dancer in mid-pose on a dark stage beside a white chair."},
+    "img-0852": {"line": "The same dancer, without the colour.", "alt": "A dancer in black and white mid-gesture beside a white chair."},
+    "dsc-5868": {"line": "Hands together, eyes down.", "alt": "A girl in a yellow kurta, hands pressed together, eyes lowered."},
+    "dsc-3484": {"line": "One phone between the four of them.", "alt": "Women in traditional dress looking at a phone together in warm light."},
+    "eex-9674": {"line": "The headdress joins in.", "alt": "A dancer in a feathered headdress and striped skirt mid-movement."},
+    "eex-9621": {"line": "Pink light, and a hand held up to it.", "alt": "A young woman in a white top dancing with one hand raised to her forehead."},
+    "dsc-4117": {"line": "Both hands on the tabla.", "alt": "Hands playing a pair of tabla."},
+    "eex-9348": {"line": "A clay pot, held close.", "alt": "A seated man playing a clay pot drum."},
+    "exex-348": {"line": "Guitar in purple light.", "alt": "Hands strumming an acoustic guitar under blue and purple stage light."},
+    "dsc-2106": {"line": "The harmonium wears its name on the front.", "alt": "A harmonium and the hands of musicians seated on the floor."},
+    "exex-373": {"line": "Eyes on the frets.", "alt": "A guitarist looking down at his instrument in dark blue light."},
+    "dsc-4130": {"line": "From behind him, the crowd is a handful of phone lights.", "alt": "A performer in a red shirt seen from behind, facing an audience lit by phone lights."},
+    "exex-184": {"line": "Holding the microphone out to the crowd.", "alt": "A person pointing a microphone toward a seated audience."},
+    "exex-392": {"line": "One of them is helping the other up.", "alt": "A player in a white number 5 shirt, seen from behind, reaches down to help a seated player in a black shirt up on a floodlit court at night."},
+    "img-0860": {"line": "Somewhere between the shot and the ground.", "alt": "A basketball dropping toward the hoop at night under a floodlight."},
+    "exex-423": {"line": "Ganesha on the back of a truck, with a crowd behind.", "alt": "A crowd gathered around an idol on a truck at dusk."},
+    "exex-134": {"line": "What you see if you look up.", "alt": "Fairy lights strung across a ceiling, glowing orange and red."},
+    "exex-106": {"line": "One candle, and everybody leaning in.", "alt": "Students crowded around a table, in black and white."},
+    "exex-201": {"line": "Red turban, raised fist.", "alt": "A man in a white outfit and red turban raising a fist on stage."},
+    "eex-9667": {"line": "The Mizoram delegates, all leaning the same way.", "alt": "Performers in traditional dress standing in a line in front of a projected slide."},
+    "dsc-2948": {"line": "Drum kit, drummer mostly hidden.", "alt": "A drum kit on a wooden stage floor."},
+    "eex-9632": {"line": "Picking the next word.", "alt": "A young man in a striped shawl speaking into a microphone."},
+    "exex-441": {"line": "Badminton, from the other side of the net.", "alt": "A badminton player in a pink shirt stretching for a shot while onlookers watch."},
+    "dsc-3218": {"line": "A dance on stage, seen through somebody else’s lens.", "alt": "A dancer on a lit stage, seen small on the screen of a camera held up in a dark hall."},
+    "exex-189": {"line": "A microphone with nobody on it.", "alt": "A microphone and a printed booklet on a white table."},
+    "img-9413": {"line": "He had his back to everyone and the whole sky in front of him.", "alt": "A figure seen from behind, standing against a dark horizon at night."},
+    "fbk-108": {"line": "By day people pose in front of it. At night it goes back to work. Betul.", "alt": "A red-and-white striped lighthouse lit up against a starry sky."},
+    "img-8729": {"line": "The Pleiades are in here. Look just above the red leaves.", "alt": "Stars over dark trees, the left edge tinted red."},
+    "img-1122": {"line": "I went to see the art and ended up watching someone else see it. New Delhi.", "alt": "A visitor silhouetted in a dim gallery of framed works."},
+    "img-2353": {"line": "Some rooms get only a few good minutes a day.", "alt": "Light falling across a dark staircase inside a building."},
+    "img-3082": {"line": "A whole city, and from up here it fits beside one tin roof. Mussoorie.", "alt": "City lights seen from a hill at night, an orange roof in the foreground."},
+    "exex-10": {"line": "Someone is pointing a laser at the moon, in case anyone had missed it.", "alt": "Silhouetted people seated on tiered steps outdoors, a green laser crossing the sky."},
+    "img-2482": {"line": "The small light beside the moon is Venus.", "alt": "A thin crescent moon with a bright point beside it."},
+    "img-2643": {"line": "Half.", "alt": "A half moon with its craters visible."},
+    "dsc-7222": {"line": "Half a moon, craters and all.", "alt": "A half moon, lit from below right, its craters visible."},
+    "exex-1": {"line": "Orange.", "alt": "A partly lit orange moon in a black sky."},
+    "exex-12": {"line": "Rust.", "alt": "A large rust-red moon with dark patches on a black sky."},
+    "img-2051": {"line": "Most of it.", "alt": "A gibbous moon with a blue fringe, at the left of a wide black frame."},
+    "img-5629": {"line": "All of it, with a glow.", "alt": "A full moon with a wide glowing halo."},
+    "img-4468": {"line": "All of it.", "alt": "A full moon on black."},
+    "exex-095": {"line": "All of it, behind cloud.", "alt": "A small bright moon behind thin cloud in a dark sky."},
+    "img-5631": {"line": "An eclipse. That red is sunlight bent around the edge of the earth.", "alt": "A red eclipsed moon with a few faint stars."}
   }
- ],
- "photos": {
-  "img-1630": {
-   "line": "No sunset today. Grey sky, grey water, one very blue boat.",
-   "alt": "A narrow boat covered in blue tarpaulin on a grey, still river, low green hills behind."
-  },
-  "img-9685": {
-   "line": "The dog slept through the whole thing.",
-   "alt": "A dog asleep in dappled light under trees, beside a yellow wall."
-  },
-  "hrs01542": {
-   "line": "We saw each other at the same time. Betul.",
-   "alt": "A white cow standing in dense green undergrowth."
-  },
-  "img-2657": {
-   "line": "An eagle over the water at Betul, seen from above for once.",
-   "alt": "A bird of prey flying over dark water."
-  },
-  "img-4385": {
-   "line": "The crow gave me its good side and went back to thinking.",
-   "alt": "A crow on a bare branch, seen against pale blue and gold cloud."
-  },
-  "img-1965": {
-   "line": "Look over the railing and a staircase turns into something closer to a shell.",
-   "alt": "Looking down the middle of an eight-sided staircase that turns inward to a small dark floor."
-  },
-  "exex-390": {
-   "line": "Betul lighthouse. There’s a man at the railing with his back to all of us.",
-   "alt": "A red-and-white striped lighthouse among palm fronds at dusk."
-  },
-  "img-1124": {
-   "line": "Frames inside a frame. New Delhi.",
-   "alt": "Rows of framed pictures angled along a wall in warm orange light."
-  },
-  "img-4527": {
-   "line": "Built a ring at a time, each one a little narrower. Uttar Pradesh.",
-   "alt": "The same brick chimney from below, dark leaves above it and a cloudy blue sky."
-  },
-  "file-000000003e688211b1d3e5cf64c42067": {
-   "line": "The cat made it clear whose wall this was.",
-   "alt": "A tabby cat crouched on a stone wall beneath green leaves."
-  },
-  "img-0559": {
-   "line": "The same chimney under a different sky.",
-   "alt": "A tall brick chimney against a blue sky, framed by tree branches."
-  },
-  "dsc-4825": {
-   "line": "White flowers, still wet.",
-   "alt": "White five-petalled flowers and wet green leaves."
-  },
-  "sunset-shoreline-silhouettes": {
-   "line": "My best click yet.",
-   "alt": "Silhouettes of a bull and two people on a beach against an orange sunset."
-  },
-  "img-2889": {
-   "line": "One small boat, writing on the River Sal.",
-   "alt": "A small boat crossing a river coloured by the sunset sky."
-  },
-  "img-2723": {
-   "line": "Somebody flew over and left a line pointing almost exactly at the sun.",
-   "alt": "The sun setting over the sea beside a dark headland, a vapour trail crossing the clouds."
-  },
-  "img-3982": {
-   "line": "South Goa, with the sun already out of the picture.",
-   "alt": "A yellow and pink sunset over a calm sea."
-  },
-  "img-8093": {
-   "line": "Somebody carried this up here and left it facing the sea.",
-   "alt": "A white stone cross on a headland, facing a pale gold sea."
-  },
-  "img-4310": {
-   "line": "The wires came later. The field was here first. Uttar Pradesh.",
-   "alt": "A yellow mustard field under a pink sky, with an electricity pylon beside the low sun."
-  },
-  "img-2426": {
-   "line": "The sea got one thin strip at the bottom. The sky had taken everything else.",
-   "alt": "Pink and orange clouds over the sea at sunset."
-  },
-  "plane-wing": {
-   "line": "The best seat on a plane is the one where you can’t sleep.",
-   "alt": "An aircraft wing above cloud, orange light along the horizon and deep blue above."
-  },
-  "img-1961": {
-   "line": "Binoculars at Betul, in case the view wasn’t close enough.",
-   "alt": "Fixed viewing binoculars overlooking a river mouth and the sea at sunset."
-  },
-  "img-4252": {
-   "line": "The other half of flying, at a different window.",
-   "alt": "The low sun seen through the tall windows of an airport terminal, a plane parked outside."
-  },
-  "img-3892": {
-   "line": "The sun sat in the branches for a while, like somebody had hung it there.",
-   "alt": "A spreading tree in silhouette with the sun caught in its branches."
-  },
-  "exex-389": {
-   "line": "The boats at Betul, from above the palms.",
-   "alt": "Fishing boats moored in a bay below palm trees at golden hour."
-  },
-  "img-3974": {
-   "line": "A quieter evening in South Goa.",
-   "alt": "A small red sun touching a hazy horizon, dark rocks at the edge of the water."
-  },
-  "img-3463": {
-   "line": "I keep going back to this river. I don’t think it has noticed.",
-   "alt": "A river under a pink and orange sky, bridge railings in the corner."
-  },
-  "img-1968": {
-   "line": "A gap in the wall, with a whole bay in it.",
-   "alt": "The sun setting over a bay, seen through a dark opening."
-  },
-  "img-3824": {
-   "line": "A moon this thin is easy to miss.",
-   "alt": "A thin crescent moon in a violet sky above pink cloud and a dark building."
-  },
-  "img-3880": {
-   "line": "Five birds and a sliver of moon over the River Sal.",
-   "alt": "A crescent moon over a river after sunset, five birds crossing below it."
-  },
-  "img-3782": {
-   "line": "It turns up before the dark does and leaves early.",
-   "alt": "A thin crescent moon in a dark violet sky framed by leaves, a lit white structure below."
-  },
-  "img-5681": {
-   "line": "Two people were standing at the edge of the water.",
-   "alt": "Pink and violet clouds over a beach at night, the sand lit green, two tiny figures by the water."
-  },
-  "img-2136": {
-   "line": "The clouds had the whole sky. The moon had one small gap, so it used the gap.",
-   "alt": "Heavy blue clouds over silhouetted palms at dusk."
-  },
-  "img-1935": {
-   "line": "On another night it got more room, and wore a ring.",
-   "alt": "A crescent moon among purple clouds above dark trees."
-  },
-  "img-3151": {
-   "line": "Find the moon first, then the people.",
-   "alt": "A thin crescent moon above a beach at dusk."
-  },
-  "dsc-0916": {
-   "line": "A naval band, and the one person on stage who doesn’t make a sound.",
-   "alt": "A naval band playing on stage under the conductor's baton, flowers along the front."
-  },
-  "dsc-4625": {
-   "line": "One hand up, one on the hip, and the whole floor to herself.",
-   "alt": "A girl in a green and blue checked costume in a dance pose on a wooden floor."
-  },
-  "dsc-1879": {
-   "line": "Dancing with steel pots overhead.",
-   "alt": "Women in saris dancing on stage with metal pots balanced on their heads."
-  },
-  "dsc-0764": {
-   "line": "The trombone got the focus. Everyone else had to share what was left.",
-   "alt": "A trombone bell in close-up among brass players in white uniforms."
-  },
-  "dsc-1033": {
-   "line": "Clarinet and flute, eyes on the page.",
-   "alt": "Clarinet and flute players in white uniforms reading sheet music."
-  },
-  "dsc-4551": {
-   "line": "A crown, a peacock feather and a very serious face.",
-   "alt": "Children in festival costume and flower garlands watching a performance, one wearing a crown."
-  },
-  "exex-331": {
-   "line": "Reaching for something above the frame.",
-   "alt": "A woman in a red dress dancing on stage with one arm raised."
-  },
-  "dsc-5835": {
-   "line": "Ganesha, close enough to count the beads.",
-   "alt": "Close view of a Ganesha idol's face, decorated in orange and gold."
-  },
-  "exex-067": {
-   "line": "A dancer, a chair and a lot of dark.",
-   "alt": "A classical dancer in mid-pose on a dark stage beside a white chair."
-  },
-  "img-0852": {
-   "line": "The same dancer, without the colour.",
-   "alt": "A dancer in black and white mid-gesture beside a white chair."
-  },
-  "dsc-5868": {
-   "line": "Hands together, eyes down.",
-   "alt": "A girl in a yellow kurta, hands pressed together, eyes lowered."
-  },
-  "dsc-3484": {
-   "line": "One phone between the four of them.",
-   "alt": "Women in traditional dress looking at a phone together in warm light."
-  },
-  "eex-9674": {
-   "line": "The headdress joins in.",
-   "alt": "A dancer in a feathered headdress and striped skirt mid-movement."
-  },
-  "eex-9621": {
-   "line": "Pink light, and a hand held up to it.",
-   "alt": "A young woman in a white top dancing with one hand raised to her forehead."
-  },
-  "dsc-4117": {
-   "line": "Both hands on the tabla.",
-   "alt": "Hands playing a pair of tabla."
-  },
-  "eex-9348": {
-   "line": "A clay pot, held close.",
-   "alt": "A seated man playing a clay pot drum."
-  },
-  "exex-348": {
-   "line": "Guitar in purple light.",
-   "alt": "Hands strumming an acoustic guitar under blue and purple stage light."
-  },
-  "dsc-2106": {
-   "line": "The harmonium wears its name on the front.",
-   "alt": "A harmonium and the hands of musicians seated on the floor."
-  },
-  "exex-373": {
-   "line": "Eyes on the frets.",
-   "alt": "A guitarist looking down at his instrument in dark blue light."
-  },
-  "dsc-4130": {
-   "line": "From behind him, the crowd is a handful of phone lights.",
-   "alt": "A performer in a red shirt seen from behind, facing an audience lit by phone lights."
-  },
-  "exex-184": {
-   "line": "Holding the microphone out to the crowd.",
-   "alt": "A person pointing a microphone toward a seated audience."
-  },
-  "exex-392": {
-   "line": "One of them is helping the other up.",
-   "alt": "A player in a white number 5 shirt, seen from behind, reaches down to help a seated player in a black shirt up on a floodlit court at night."
-  },
-  "img-0860": {
-   "line": "Somewhere between the shot and the ground.",
-   "alt": "A basketball dropping toward the hoop at night under a floodlight."
-  },
-  "exex-423": {
-   "line": "Ganesha on the back of a truck, with a crowd behind.",
-   "alt": "A crowd gathered around an idol on a truck at dusk."
-  },
-  "exex-134": {
-   "line": "What you see if you look up.",
-   "alt": "Fairy lights strung across a ceiling, glowing orange and red."
-  },
-  "exex-106": {
-   "line": "One candle, and everybody leaning in.",
-   "alt": "Students crowded around a table, in black and white."
-  },
-  "exex-201": {
-   "line": "Red turban, raised fist.",
-   "alt": "A man in a white outfit and red turban raising a fist on stage."
-  },
-  "eex-9667": {
-   "line": "The Mizoram delegates, all leaning the same way.",
-   "alt": "Performers in traditional dress standing in a line in front of a projected slide."
-  },
-  "dsc-2948": {
-   "line": "Drum kit, drummer mostly hidden.",
-   "alt": "A drum kit on a wooden stage floor."
-  },
-  "eex-9632": {
-   "line": "Picking the next word.",
-   "alt": "A young man in a striped shawl speaking into a microphone."
-  },
-  "exex-441": {
-   "line": "Badminton, from the other side of the net.",
-   "alt": "A badminton player in a pink shirt stretching for a shot while onlookers watch."
-  },
-  "dsc-3218": {
-   "line": "A dance on stage, seen through somebody else’s lens.",
-   "alt": "A dancer on a lit stage, seen small on the screen of a camera held up in a dark hall."
-  },
-  "exex-189": {
-   "line": "A microphone with nobody on it.",
-   "alt": "A microphone and a printed booklet on a white table."
-  },
-  "img-9413": {
-   "line": "He had his back to everyone and the whole sky in front of him.",
-   "alt": "A figure seen from behind, standing against a dark horizon at night."
-  },
-  "fbk-108": {
-   "line": "By day people pose in front of it. At night it goes back to work. Betul.",
-   "alt": "A red-and-white striped lighthouse lit up against a starry sky."
-  },
-  "img-8729": {
-   "line": "The Pleiades are in here. Look just above the red leaves.",
-   "alt": "Stars over dark trees, the left edge tinted red."
-  },
-  "img-1122": {
-   "line": "I went to see the art and ended up watching someone else see it. New Delhi.",
-   "alt": "A visitor silhouetted in a dim gallery of framed works."
-  },
-  "img-2353": {
-   "line": "Some rooms get only a few good minutes a day.",
-   "alt": "Light falling across a dark staircase inside a building."
-  },
-  "img-3082": {
-   "line": "A whole city, and from up here it fits beside one tin roof. Mussoorie.",
-   "alt": "City lights seen from a hill at night, an orange roof in the foreground."
-  },
-  "exex-10": {
-   "line": "Someone is pointing a laser at the moon, in case anyone had missed it.",
-   "alt": "Silhouetted people seated on tiered steps outdoors, a green laser crossing the sky."
-  },
-  "img-2482": {
-   "line": "The small light beside the moon is Venus.",
-   "alt": "A thin crescent moon with a bright point beside it."
-  },
-  "img-2643": {
-   "line": "Half.",
-   "alt": "A half moon with its craters visible."
-  },
-  "dsc-7222": {
-   "line": "Half a moon, craters and all.",
-   "alt": "A half moon, lit from below right, its craters visible."
-  },
-  "exex-1": {
-   "line": "Orange.",
-   "alt": "A partly lit orange moon in a black sky."
-  },
-  "exex-12": {
-   "line": "Rust.",
-   "alt": "A large rust-red moon with dark patches on a black sky."
-  },
-  "img-2051": {
-   "line": "Most of it.",
-   "alt": "A gibbous moon with a blue fringe, at the left of a wide black frame."
-  },
-  "img-5629": {
-   "line": "All of it, with a glow.",
-   "alt": "A full moon with a wide glowing halo."
-  },
-  "img-4468": {
-   "line": "All of it.",
-   "alt": "A full moon on black."
-  },
-  "exex-095": {
-   "line": "All of it, behind cloud.",
-   "alt": "A small bright moon behind thin cloud in a dark sky."
-  },
-  "img-5631": {
-   "line": "An eclipse. That red is sunlight bent around the edge of the earth.",
-   "alt": "A red eclipsed moon with a few faint stars."
-  }
- }
 }

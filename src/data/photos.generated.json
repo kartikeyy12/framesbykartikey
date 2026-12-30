@@ -1609,41 +1609,6 @@
   ]
  },
  {
-  "id": "img-0559",
-  "source": "iPhone (No Pro Mode)/IMG_0559.jpg",
-  "folder": "iPhone (No Pro Mode)",
-  "w": 3024,
-  "h": 4032,
-  "lqip": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAABQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JQBOmUJBTOiqN1wqGKkk0maDzxgSBjqyOkMAA/unrbBqUNEA8YwdZkfK1oipVbXmbACQpJ4k11epIpV5BFGffLjB4U4pHr+PhiTqf3YT1mXNibWwHunUycvh+cXPLoamSx/70lukb7VwUCi33DEanKVOgQJaw/GxAAmLr1BIXvqTnNBVb9tUlpUA+IMYK27lfJ2M2x955UIfVFG52EYueIgEgPURQD2eOdCXovKH8TODSr7aMzvIC4AA=",
-  "color": "#6d819b",
-  "variants": [
-   {
-    "file": "img-0559-480.webp",
-    "w": 360,
-    "h": 480,
-    "bytes": 38310
-   },
-   {
-    "file": "img-0559-1000.webp",
-    "w": 750,
-    "h": 1000,
-    "bytes": 125934
-   },
-   {
-    "file": "img-0559-1800.webp",
-    "w": 1350,
-    "h": 1800,
-    "bytes": 304436
-   },
-   {
-    "file": "img-0559-2800.webp",
-    "w": 2100,
-    "h": 2800,
-    "bytes": 564572
-   }
-  ]
- },
- {
   "id": "img-1122",
   "source": "iPhone (No Pro Mode)/IMG_1122.jpg",
   "folder": "iPhone (No Pro Mode)",

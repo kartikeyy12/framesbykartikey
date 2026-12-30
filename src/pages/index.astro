@@ -13,7 +13,7 @@ const best = sections[0];
 const rest = sections.slice(1);
 
 // The opening screen: photographs standing on water, in catalogue.json's "water" order.
-const floating = water.map((p) => ({ id: p.id, ar: +p.ar.toFixed(4), line: p.line, href: url(largest(p)), src: url(atLeast(p, 900)), color: p.color }));
+const floating = water.map((p) => ({ id: p.id, ar: +p.ar.toFixed(4), line: p.line, href: url(largest(p)), small: url(p.variants[0]), src: url(atLeast(p, 720)), color: p.color }));
 
 // The strip that joins the best work to everything else, built by scripts/derive.mjs from catalogue.json's "horizon" list.
 const strip = {
@@ -56,8 +56,9 @@ const bestSizes = (row: Row, p: Photo) =>
     <section class="open" data-tone="best" aria-label="Opening">
       <div id="water">
         <canvas aria-hidden="true"></canvas>
-        <noscript><style is:inline>#water { background: url(/sky/still.webp) 50% 50% / cover !important; }</style></noscript>
+        <noscript><style is:inline>.open { height: auto !important; } #water { background: url(/sky/still.webp) 50% 50% / cover !important; }</style></noscript>
         <div class="open-text">
+          <p id="hint" data-mouse="Hold or scroll to sail. Move left or right to steer." data-touch="Hold or scroll to sail. Slide left or right to steer." data-home="You crossed the whole sea. This is where you started."></p>
           <h1>Kartikey Tiwari</h1>
           <div class="open-side">
             <p><a id="now" href={floating[0].href} data-id={floating[0].id} aria-haspopup="dialog">{floating[0].line}</a></p>
